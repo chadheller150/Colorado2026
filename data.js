@@ -10,16 +10,19 @@ window.TRIP = {
   tagline: "A cozy cabin, fresh snow, and a very good day on the 21st.",
   elevation: "8,200 ft",
   home: { lat: 38.9889, lng: -105.283 },
+  lodging: { name: "Airbnb", address: "52 Matagutsy Court, Florissant, CO", checkin: "After 11:00 am", from: "Round Rock, TX" },
 
   days: [
     {
       id: "d19", short: "Fri 12/19", name: "Arrival", date: "2026-12-19", icon: "bi-car-front",
       blurb: "Drive in, stock the kitchen, and settle in. Nothing scheduled after check-in.",
       items: [
-        { time: "TBD", title: "Drive to Florissant", note: "Santa Fe Hybrid. Check CDOT road conditions (cotrip.org) before the final mountain stretch, and top off the tank before leaving the plains. If the drive is long, add an overnight stop to this day." },
-        { time: "Afternoon", title: "Big grocery run in Woodland Park", note: "Closest full-size stores to Florissant (~20 min): Safeway and Walmart Supercenter (confirm hours). Buy everything for the stay now: breakfasts, dinners, snacks, drinks, cocoa. For specialty items, Colorado Springs (~1 hr) has Whole Foods, Trader Joe's, and Costco.", place: "grocery" },
-        { time: "Check-in", title: "Settle in", note: "Confirm check-in time, door code, heat/fireplace and hot tub instructions, and the driveway snow plan." },
-        { time: "Evening", title: "Easy dinner in + first hot tub soak", note: "Keep it simple, hydrate, and take it easy at altitude." }
+        { time: "~4:30–5:00 am CT", title: "Leave Round Rock", note: "About 900 miles, roughly 14+ hours of driving before stops (confirm in Maps). Likely route: Amarillo, then Raton NM / Trinidad CO, I-25 north to Colorado Springs, then US-24 west to Florissant. Colorado is one hour behind Texas, which helps." },
+        { time: "En route", title: "Fuel + food stops", note: "Plan fuel at Amarillo and again in Raton or Trinidad. Fill up in Colorado Springs before the climb. Pack snacks and a cooler so stops stay short." },
+        { time: "Roads", title: "Check winter road conditions", note: "Check cotrip.org (CO) and nmroads.com (NM) the night before and that morning. Raton Pass and Ute Pass can ice over, and arriving after dark means doing Ute Pass in the dark. Consider an overnight in Trinidad or Colorado Springs if the weather is bad.", link: "https://www.cotrip.org" },
+        { time: "Evening", title: "Big grocery run on the way in", note: "You'll likely arrive in the evening, so stock up in Colorado Springs (Costco, Whole Foods, Trader Joe's, Safeway) on the way, or Woodland Park (Safeway, Walmart Supercenter, ~20 min from Florissant). Confirm closing times. Buy everything for the stay: breakfasts, dinners, snacks, drinks, cocoa.", place: "grocery" },
+        { time: "Arrival", title: "Check in at the Airbnb", note: "Check-in is after 11:00 am, so no rush. Confirm the door code, heat/fireplace and hot tub instructions, and the driveway snow plan. Message the host if you'll arrive after dark.", place: "home" },
+        { time: "Night", title: "Easy dinner in + first hot tub soak", note: "Keep it simple (or grab food on the way in), hydrate, and take it easy at altitude after a long drive." }
       ]
     },
     {
@@ -59,14 +62,14 @@ window.TRIP = {
       blurb: "One last slow morning before the drive home.",
       items: [
         { time: "Morning", title: "Breakfast + pack up", note: "Strip beds if required, empty the fridge, check every drawer and the hot tub cover." },
-        { time: "Check-out", title: "Check out", note: "Confirm the checkout time." },
-        { time: "TBD", title: "Drive home", note: "Check road conditions and fill up in Woodland Park or Colorado Springs before heading out." }
+        { time: "Check-out", title: "Check out", note: "Confirm the Airbnb checkout time and any leave-it-clean rules (trash, hot tub cover, thermostat)." },
+        { time: "Early", title: "Drive home to Round Rock", note: "Same ~900 miles / 14+ hours, so plan an early start (Texas is an hour ahead, so you arrive late). Check cotrip.org and nmroads.com first and fill up in Colorado Springs. Consider leaving 12/22 evening or splitting the drive at Amarillo if conditions look rough." }
       ]
     }
   ],
 
   places: {
-    home:     { name: "Florissant (Home Base)", lat: 38.9889, lng: -105.283, type: "base", note: "Quiet mountain town at ~8,200 ft." },
+    home:     { name: "Our Airbnb · 52 Matagutsy Court", lat: 38.9889, lng: -105.283, q: "52 Matagutsy Court, Florissant, CO", type: "base", note: "Approximate pin (Florissant town center). Check-in after 11:00 am." },
     grocery:  { name: "Woodland Park groceries", lat: 38.9939, lng: -105.0569, type: "town", note: "Closest large grocery stores (Safeway, Walmart), ~20 min. Confirm hours." },
     fossil:   { name: "Florissant Fossil Beds NM", lat: 38.9143, lng: -105.286, type: "activity", note: "Flat winter walks, petrified redwood stumps. Confirm winter hours." },
     mueller:  { name: "Mueller State Park", lat: 38.8727, lng: -105.1837, type: "activity", note: "Winter hiking and snowshoeing, elk. State parks pass required." },
@@ -94,7 +97,7 @@ window.TRIP = {
 
   budget: [
     { id: "lodging", name: "Lodging", amount: 0, paid: false, note: "5 nights" },
-    { id: "gas", name: "Gas + tolls", amount: 0, paid: false, note: "Santa Fe Hybrid round trip" },
+    { id: "gas", name: "Gas + tolls", amount: 0, paid: false, note: "Round Rock ⇄ Florissant, ~1,800 mi round trip" },
     { id: "photo", name: "Photographer", amount: 0, paid: false, note: "" },
     { id: "officiant", name: "Officiant", amount: 0, paid: false, note: "" },
     { id: "license", name: "Marriage license", amount: 0, paid: false, note: "Colorado lets couples self-solemnize; confirm requirements with the county clerk." },
@@ -110,7 +113,7 @@ window.TRIP = {
     "Elopement": ["Outfits (+ warm layer to wear over)", "Rings", "Marriage license / ID", "Dress shoes (and boots to walk in)", "Bouquet / boutonniere", "Vows", "Steamer or travel iron"],
     "Cozy + hot tub": ["Swimsuits", "Slippers", "Robes / big towels", "Pajamas", "Books / downloads", "Speaker + playlist", "Cooking basics (spices, favorite knife)", "Drinks for the tub"],
     "Altitude + skin": ["Refillable water bottle", "Lip balm with SPF", "Moisturizer", "Sunscreen", "Pain reliever", "Saline nasal spray"],
-    "Car": ["Ice scraper + brush", "Phone mounts + chargers", "Offline maps downloaded", "Snacks + water", "Emergency kit + blanket", "Winter-rated tires / chains check"]
+    "Car": ["Cooler for the drive + groceries", "Ice scraper + brush", "Phone mounts + chargers", "Offline maps downloaded", "Snacks + water", "Emergency kit + blanket", "Winter-rated tires / chains check"]
   },
 
   looks: [

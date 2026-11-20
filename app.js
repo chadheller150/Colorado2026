@@ -17,6 +17,7 @@
   }
   function money(n) { return "$" + Math.round(n).toLocaleString(); }
   function mapsUrl(p) {
+    if (p.q) return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.q);
     return p.lat == null ? "#" : "https://www.google.com/maps/search/?api=1&query=" + p.lat + "," + p.lng;
   }
 
@@ -86,11 +87,12 @@
         '<div class="card stat"><i class="bi bi-heart"></i><div><b>Sun, Dec 21</b><span>Elopement day (winter solstice)</span></div></div>' +
         '<div class="card stat"><i class="bi bi-thermometer-snow"></i><div><b>Plan for 10–35°F</b><span>Dress in layers; nights drop below 10°</span></div></div>' +
       "</div>" +
-      '<h3>Forecast</h3><div class="card" id="wx"><p class="muted" style="margin:0">Loading forecast…</p></div>' +
+      '<h3>Where we\'re staying</h3><div class="card stat"><i class="bi bi-house-heart"></i><div><b>' + esc(T.lodging.address) + '</b><span>Check-in ' + esc(T.lodging.checkin.toLowerCase()) + ' · driving from ' + esc(T.lodging.from) + ' · <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(T.lodging.from) + '&destination=' + encodeURIComponent(T.lodging.address) + '">Directions</a></span></div></div>' +
+      '<h3 style="margin-top:22px">Forecast</h3><div class="card" id="wx"><p class="muted" style="margin:0">Loading forecast…</p></div>' +
       '<h3 style="margin-top:22px">The days</h3>' + days +
       '<h3 style="margin-top:22px">Good to know</h3><div class="card"><ul style="margin:0;padding-left:18px;color:var(--muted)">' +
         "<li>Altitude is 8,000+ ft: hydrate, go easy the first evening.</li>" +
-        "<li>We're driving the Santa Fe Hybrid. Mountain roads can ice over, so check the CDOT road report (cotrip.org) and your tires before the final climb.</li>" +
+        "<li>Driving the Santa Fe Hybrid from Round Rock (~900 mi, 14+ hrs). Leave early, and check cotrip.org and tires before the final climb over Ute Pass.</li>" +
         "<li>Closest big grocery stores are in Woodland Park (~20 min). Shop for the whole stay on arrival day.</li>" +
         "<li>Cell service is patchy; save directions offline.</li>" +
         "<li>Winter hours vary for parks and restaurants. Confirm before you go.</li>" +
@@ -142,6 +144,7 @@
     var items = d.items.map(function (it) {
       var p = it.place && T.places[it.place];
       var link = p && p.lat != null ? ' <a class="maplink" target="_blank" rel="noopener" href="' + mapsUrl(p) + '"><i class="bi bi-geo-alt"></i> ' + esc(p.name) + "</a>" : "";
+      if (it.link) link += ' <a class="maplink" target="_blank" rel="noopener" href="' + esc(it.link) + '"><i class="bi bi-box-arrow-up-right"></i> Road conditions</a>';
       return '<li><div class="t">' + esc(it.time) + "</div><h4>" + esc(it.title) + link + "</h4><p>" + esc(it.note) + "</p></li>";
     }).join("");
     el.innerHTML =
