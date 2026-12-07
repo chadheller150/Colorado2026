@@ -131,7 +131,7 @@ h3 { font-family: var(--serif); font-weight: 600; font-size: 1.35rem; margin: 0 
 .row .nm { font-weight: 500; } .row small { display: block; color: var(--muted); font-weight: 400; }
 .row.paid .nm { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
 input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--spruce); }
-input[type=number], input[type=text], textarea {
+input[type=number], input[type=text], input[type=time], textarea {
   font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; width: 100%;
 }
 input:focus, textarea:focus { outline: 2px solid var(--alpine); outline-offset: 0; }
