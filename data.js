@@ -49,6 +49,7 @@ window.TRIP = {
       items: [
         { time: "Morning", title: "Early breakfast + head out", note: "Leave Florissant around 7:30–8:00 am (about an hour to Colorado Springs, via US-24 over Ute Pass; check road conditions first). Bring both photo IDs.", link: "https://www.cotrip.org" },
         { time: "8:00 am – 1:00 pm", title: "Pick up the marriage license: El Paso County Clerk & Recorder, North – Union Town Center branch", note: "Aim to arrive early in the window so there's slack. Bring both IDs and any required info or payment, and confirm beforehand whether both of you must be present, whether it's walk-in or appointment, and what forms of payment they take. Keep the license safe and bring it on 12/21 for the officiant and photographer.", place: "clerk" },
+        { time: "After the clerk", title: "Trader Joe's for flowers (and snacks)", note: "Pick up the bouquet and any extra flowers for tomorrow here; pick the Trader Joe's closest to the clerk's office (confirm the address and hours). Selection varies and they don't do custom orders, so go early and have a backup (a grocery-store floral counter or a local florist). Ask for fresh stock, keep the stems in water, and keep them out of the cold car trunk. Trim and rest them in water at the Airbnb tonight.", place: "tj" },
         { time: "Midday", title: "Lunch + top-up groceries in Colorado Springs", note: "You're already in the city, so grab lunch and any groceries you forgot (Whole Foods, Trader Joe's, Safeway, Costco)." },
         { time: "Afternoon", title: "Scenic hike: Mueller State Park (Outlook Ridge)", note: "On the way back (~25 min from Florissant). Ridge views toward Pikes Peak and the Sangre de Cristos. Sunset is around 4:40 pm, so start by ~1:30–2:00 pm and keep it short. Pack microspikes, water, and a thermos. A Colorado State Parks pass is needed. If the license errand runs long or the weather is bad, move the hike to Mon 12/22 or do an easy loop at Florissant Fossil Beds instead.", place: "mueller" },
         { time: "Evening", title: "Hot tub + movie, then cook dinner", note: "See the Cozy tab for the menu plan. Early night before the big day. Lay out outfits and rings." }
@@ -97,6 +98,7 @@ window.TRIP = {
     gotg:     { name: "Garden of the Gods", lat: 38.8783, lng: -104.8697, type: "activity", note: "Free park; snow on red rock is a postcard." },
     gorge:    { name: "Royal Gorge Bridge & Park", lat: 38.4616, lng: -105.3253, type: "activity", note: "Suspension bridge over the Arkansas River. Confirm winter hours." },
     clerk:    { name: "El Paso County Clerk & Recorder: North (Union Town Center)", lat: null, lng: null, q: "El Paso County Clerk and Recorder Union Town Center Colorado Springs", type: "activity", note: "Marriage license pickup, 12/20, 8 am–1 pm. Confirm address and hours." },
+    tj:       { name: "Trader Joe's (Colorado Springs)", lat: null, lng: null, q: "Trader Joe's Colorado Springs CO", type: "town", note: "Flowers for the ceremony, 12/20. Confirm which location and hours.", },
     cripple:  { name: "Cripple Creek", lat: 38.7466, lng: -105.1783, type: "town", note: "Historic mining town with wide mountain views." },
     ceremony: { name: "Ceremony location (TBD)", lat: null, lng: null, type: "base", note: "Add coordinates once decided." }
   },
@@ -108,6 +110,7 @@ window.TRIP = {
     { cat: "Do", name: "Wilkerson Pass overlook", where: "wilkerson", detail: "Easy, free, wide-open views, right down the road." },
     { cat: "Do", name: "Florissant Fossil Beds", where: "fossil", detail: "Flat and quiet. A backup walk if the hike gets canceled." },
     { cat: "Do", name: "Cripple Creek", where: "cripple", detail: "Old gold-rush streets and views." },
+    { cat: "Do", name: "Trader Joe's flowers + snacks", where: "tj", detail: "Sat 12/20 after the license pickup. Bouquet for the ceremony, plus easy cozy-night snacks." },
     { cat: "Eat", name: "Stock-up grocery run", where: "grocery", detail: "Safeway / Walmart in Woodland Park on arrival day. Plan every meal first." },
     { cat: "Eat", name: "Manitou Springs dinner", where: "manitou", detail: "Optional night out on Mon 12/22 if you don't feel like cooking." },
     { cat: "Eat", name: "Elopement dinner", where: "home", detail: "Decide: reservation, caterer, private chef, or cook at the cabin." },
@@ -121,7 +124,7 @@ window.TRIP = {
     { id: "photo", name: "Photographer", amount: 0, paid: false, note: "" },
     { id: "officiant", name: "Officiant", amount: 0, paid: false, note: "" },
     { id: "license", name: "Marriage license (El Paso County)", amount: 0, paid: false, note: "Pick up Sat 12/20, 8 am–1 pm. Confirm fee, accepted payment, and requirements with the clerk." },
-    { id: "flowers", name: "Flowers / bouquet", amount: 0, paid: false, note: "" },
+    { id: "flowers", name: "Flowers / bouquet", amount: 0, paid: false, note: "Trader Joe's, Colorado Springs, Sat 12/20" },
     { id: "dinner", name: "Celebration dinner", amount: 0, paid: false, note: "" },
     { id: "groceries", name: "Groceries + drinks", amount: 0, paid: false, note: "Woodland Park run" },
     { id: "activities", name: "Activities / park fees", amount: 0, paid: false, note: "State park pass, Royal Gorge, etc." }
