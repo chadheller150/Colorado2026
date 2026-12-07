@@ -12,12 +12,30 @@ window.TRIP = {
   home: { lat: 38.9889, lng: -105.283 },
   lodging: { name: "Airbnb", address: "52 Matagutsy Court, Florissant, CO", checkin: "After 11:00 am", from: "Round Rock, TX" },
 
+  // Pit stops. "mile" is approximate distance from Round Rock along the likely route
+  // (I-35 N, US-287 through Amarillo, US-87 to Raton, I-25 N). Verify in Maps and adjust.
+  road: {
+    from: "Round Rock, TX",
+    to: "Florissant, CO",
+    stops: [
+      { name: "Round Rock, TX", mile: 0, tz: "CT", min: 0, kinds: [], note: "Leave with a full tank, snacks and a cooler.", ret: "Home!" },
+      { name: "Hillsboro, TX (I-35)", mile: 130, tz: "CT", min: 15, kinds: [], note: "Quick switch, restroom, coffee. Fuel is optional if you filled up at home.", ret: "Quick switch, restroom, coffee. Arrive at Round Rock from here." },
+      { name: "Wichita Falls, TX (US-287)", mile: 285, tz: "CT", min: 25, kinds: ["fuel"], note: "First fuel stop. Top off here.", ret: "Fuel stop. Top off before the final push home." },
+      { name: "Childress, TX (US-287)", mile: 400, tz: "CT", min: 15, kinds: [], note: "Quick switch. Towns get small from here, so use the restroom.", ret: "Quick switch and restroom." },
+      { name: "Amarillo, TX", mile: 520, tz: "CT", min: 45, kinds: ["fuel", "meal"], note: "Lunch and fill up. Don't skip fuel: stations thin out after here.", ret: "Lunch and fill up. Don't skip fuel." },
+      { name: "Clayton, NM (US-87)", mile: 670, tz: "MT", min: 15, kinds: ["fuel?"], note: "Remote stretch. Fuel here if you're below half a tank. Colorado and New Mexico are on Mountain Time (1 hr behind Texas).", ret: "Fuel here if below half a tank. Switching back to Central Time soon." },
+      { name: "Trinidad, CO (I-25)", mile: 780, tz: "MT", min: 25, kinds: ["fuel"], note: "Fuel up after Raton Pass. Check I-25 and Raton Pass conditions before continuing. Overnight here is the Plan B in bad weather.", ret: "Fuel up before Raton Pass. Check conditions first." },
+      { name: "Colorado Springs, CO", mile: 915, tz: "MT", min: 50, kinds: ["fuel", "grocery"], note: "Fill up before Ute Pass. Groceries here (Costco, Whole Foods, Trader Joe's, Safeway) only work if you arrive before closing; on a full-day drive you may land after 8 pm, and many stores close 8:30–10 pm, so check hours. Safeway or Walmart usually stay open latest. Backup: do the big shop on Sat 12/20 on the license trip.", ret: "Last fuel stop in a big city. Fill up before heading out." },
+      { name: "Florissant, CO (Airbnb)", mile: 955, tz: "MT", min: 0, kinds: [], note: "Ute Pass on US-24 for the last stretch. Take it slowly if it's dark or icy.", ret: "Check-out, then start the drive." }
+    ]
+  },
+
   days: [
     {
       id: "d19", short: "Fri 12/19", name: "Arrival", date: "2026-12-19", icon: "bi-car-front",
       blurb: "Drive in, stock the kitchen, and settle in. Nothing scheduled after check-in.",
       items: [
-        { time: "~4:30–5:00 am CT", title: "Leave Round Rock", note: "About 900 miles, roughly 14+ hours of driving before stops (confirm in Maps). Likely route: Amarillo, then Raton NM / Trinidad CO, I-25 north to Colorado Springs, then US-24 west to Florissant. Colorado is one hour behind Texas, which helps." },
+        { time: "~4:30–5:00 am CT", title: "Leave Round Rock", note: "About 950 miles, roughly 14.5+ hours of driving before stops (confirm in Maps). See the Road Trip tab for the stop-by-stop plan. Likely route: Amarillo, then Raton NM / Trinidad CO, I-25 north to Colorado Springs, then US-24 west to Florissant. Colorado is one hour behind Texas, which helps." },
         { time: "En route", title: "Fuel + food stops", note: "Plan fuel at Amarillo and again in Raton or Trinidad. Fill up in Colorado Springs before the climb. Pack snacks and a cooler so stops stay short." },
         { time: "Roads", title: "Check winter road conditions", note: "Check cotrip.org (CO) and nmroads.com (NM) the night before and that morning. Colorado's Traction Law can be activated on mountain highways in storms. Your winter-rated tires should satisfy it, but check the tread and markings. Raton Pass and Ute Pass can ice over, and arriving after dark means doing Ute Pass in the dark. Consider an overnight in Trinidad or Colorado Springs if the weather is bad.", link: "https://www.cotrip.org" },
         { time: "Evening", title: "Big grocery run on the way in", note: "You'll likely arrive in the evening, so stock up in Colorado Springs (Costco, Whole Foods, Trader Joe's, Safeway) on the way, or Woodland Park (Safeway, Walmart Supercenter, ~20 min from Florissant). Confirm closing times. Buy everything for the stay: breakfasts, dinners, snacks, drinks, cocoa.", place: "grocery" },
@@ -64,7 +82,7 @@ window.TRIP = {
       items: [
         { time: "Morning", title: "Breakfast + pack up", note: "Strip beds if required, empty the fridge, check every drawer and the hot tub cover." },
         { time: "Check-out", title: "Check out", note: "Confirm the Airbnb checkout time and any leave-it-clean rules (trash, hot tub cover, thermostat)." },
-        { time: "Early", title: "Drive home to Round Rock", note: "Same ~900 miles / 14+ hours, so plan an early start (Texas is an hour ahead, so you arrive late). Check cotrip.org and nmroads.com first and fill up in Colorado Springs. Consider leaving 12/22 evening or splitting the drive at Amarillo if conditions look rough." }
+        { time: "Early", title: "Drive home to Round Rock", note: "Same ~950 miles / 14+ hours (see the Road Trip tab), so plan an early start (Texas is an hour ahead, so you arrive late). Check cotrip.org and nmroads.com first and fill up in Colorado Springs. Consider leaving 12/22 evening or splitting the drive at Amarillo if conditions look rough." }
       ]
     }
   ],
@@ -99,7 +117,7 @@ window.TRIP = {
 
   budget: [
     { id: "lodging", name: "Lodging", amount: 0, paid: false, note: "5 nights" },
-    { id: "gas", name: "Gas + tolls", amount: 0, paid: false, note: "Round Rock ⇄ Florissant, ~1,800 mi round trip" },
+    { id: "gas", name: "Gas + tolls", amount: 0, paid: false, note: "Round Rock ⇄ Florissant, ~1,900 mi round trip" },
     { id: "photo", name: "Photographer", amount: 0, paid: false, note: "" },
     { id: "officiant", name: "Officiant", amount: 0, paid: false, note: "" },
     { id: "license", name: "Marriage license (El Paso County)", amount: 0, paid: false, note: "Pick up Sat 12/20, 8 am–1 pm. Confirm fee, accepted payment, and requirements with the clerk." },

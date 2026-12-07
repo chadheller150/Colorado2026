@@ -186,3 +186,6 @@ textarea { min-height: 70px; resize: vertical; }
 .tree-mid { fill: color-mix(in srgb, var(--spruce) 52%, var(--bg)); }
 .tree-front { fill: color-mix(in srgb, var(--spruce) 78%, var(--bg)); }
 .m3 { fill: #a9b9ae; opacity: 1; } .m2 { fill: #86a08f; opacity: 1; }
+
+label { display: block; font-size: .78rem; color: var(--muted); }
+label input { margin-top: 4px; }

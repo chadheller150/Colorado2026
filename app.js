@@ -25,6 +25,7 @@
   var TABS = [
     { id: "overview", label: "Overview" },
     { id: "itinerary", label: "Itinerary" },
+    { id: "road", label: "Road Trip" },
     { id: "cozy", label: "Cozy" },
     { id: "places", label: "Map & Ideas" },
     { id: "looks", label: "Outfits & Packing" },
@@ -92,7 +93,7 @@
       '<h3 style="margin-top:22px">The days</h3>' + days +
       '<h3 style="margin-top:22px">Good to know</h3><div class="card"><ul style="margin:0;padding-left:18px;color:var(--muted)">' +
         "<li>Altitude is 8,000+ ft: hydrate, go easy the first evening.</li>" +
-        "<li>Driving the Volvo XC60 from Round Rock (~900 mi, 14+ hrs). Leave early, and check cotrip.org and tires before the final climb over Ute Pass.</li>" +
+        "<li>Driving the Volvo XC60 from Round Rock (~950 mi, ~15 hrs; see the Road Trip tab). Leave early, and check cotrip.org and tires before the final climb over Ute Pass.</li>" +
         "<li>Closest big grocery stores are in Woodland Park (~20 min). Shop for the whole stay on arrival day.</li>" +
         "<li>Cell service is patchy; save directions offline.</li>" +
         "<li>Winter hours vary for parks and restaurants. Confirm before you go.</li>" +
@@ -196,6 +197,66 @@
     });
     if (pts.length) mapInst.fitBounds(pts, { padding: [30, 30] });
     setTimeout(function () { mapInst.invalidateSize(); }, 50);
+  }
+
+  /* ---------- Road trip ---------- */
+  var TZ = { CT: 0, MT: -60 };
+  function fmtDur(m) { m = Math.round(m); var h = Math.floor(m / 60), r = m % 60; return h ? h + "h " + (r < 10 ? "0" : "") + r + "m" : r + "m"; }
+  function fmtClock(min, tz) {
+    var day = Math.floor(min / 1440), m = ((min % 1440) + 1440) % 1440, h = Math.floor(m / 60), mm = m % 60;
+    return (h % 12 || 12) + ":" + (mm < 10 ? "0" : "") + mm + " " + (h < 12 ? "am" : "pm") + " " + tz + (day > 0 ? " (+1 day)" : "");
+  }
+  function renderRoad() {
+    var el = document.getElementById("p-road");
+    var R = state.road = Object.assign({ dir: "out", out: "05:00", ret: "05:00", speed: 65, d1: "Driver 1", d2: "Driver 2" }, state.road || {});
+    var out = R.dir === "out";
+    var stops = T.road.stops.slice(); if (!out) stops.reverse();
+    var startTz = stops[0].tz, hm = (out ? R.out : R.ret).split(":"), dep = (+hm[0]) * 60 + (+hm[1] || 0);
+    var speed = Math.max(40, Math.min(85, +R.speed || 65));
+    var elapsed = 0, totalMiles = 0, driveMin = 0, fuel = 0, rows = "", legNo = 0, last;
+    stops.forEach(function (s, i) {
+      var leg = 0, legMin = 0;
+      if (i > 0) { leg = Math.abs(s.mile - stops[i - 1].mile); legMin = Math.round(leg / speed * 60); elapsed += legMin; totalMiles += leg; driveMin += legMin; }
+      var arrive = dep + elapsed + (TZ[s.tz] - TZ[startTz]);
+      var isFirst = i === 0, isLast = i === stops.length - 1;
+      var depart = arrive + (isFirst || isLast ? 0 : s.min);
+      if (!isFirst && !isLast) elapsed += s.min;
+      var badges = "";
+      if (s.kinds.indexOf("fuel") > -1) { badges += '<span class="pill ember"><i class="bi bi-fuel-pump"></i> Fuel</span> '; fuel++; }
+      if (s.kinds.indexOf("fuel?") > -1) badges += '<span class="pill ember"><i class="bi bi-fuel-pump"></i> Fuel if &lt; ½ tank</span> ';
+      if (s.kinds.indexOf("meal") > -1) badges += '<span class="pill spruce"><i class="bi bi-cup-hot"></i> Meal</span> ';
+      if (s.kinds.indexOf("grocery") > -1) badges += '<span class="pill spruce"><i class="bi bi-basket"></i> Groceries</span> ';
+      var driver = "";
+      if (!isLast) { var who = legNo % 2 === 0 ? R.d1 : R.d2; driver = isFirst ? "Starts driving: " + who : "Switch: " + who + " takes the wheel"; legNo++; }
+      var q = encodeURIComponent(s.name + (/Airbnb/.test(s.name) ? " 52 Matagutsy Court" : " gas station"));
+      rows += '<li><div class="t">' + (isFirst ? "Depart " + fmtClock(dep, startTz) : isLast ? "Arrive " + fmtClock(arrive, s.tz) : fmtClock(arrive, s.tz) + " – " + fmtClock(depart, s.tz).replace(/ (am|pm) .*/, "$&")) + "</div>" +
+        "<h4>" + esc(s.name) + ' <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + q + '"><i class="bi bi-geo-alt"></i> Find stop</a></h4>' +
+        (i > 0 ? '<p class="muted" style="margin-bottom:4px">' + leg + " mi · " + fmtDur(legMin) + " from previous · " + (s.mile ? Math.round(out ? s.mile : T.road.stops[T.road.stops.length - 1].mile - s.mile) : 0) + " mi total</p>" : "") +
+        (badges ? "<div style=\"margin:4px 0\">" + badges + "</div>" : "") +
+        "<p>" + esc(out ? s.note : s.ret) + (!isFirst && !isLast ? " <span class=\"muted\">(~" + s.min + " min stop)</span>" : "") + "</p>" +
+        (driver ? '<p style="margin-top:4px;color:var(--spruce);font-weight:500"><i class="bi bi-arrow-left-right"></i> ' + esc(driver) + "</p>" : "") + "</li>";
+      last = { arrive: arrive, tz: s.tz };
+    });
+    var legs = stops.length - 1;
+    var dark = out && last.arrive >= 16 * 60 + 45;
+    el.innerHTML = '<h2>Road Trip</h2><p class="lede">' + esc(out ? T.road.from + " → " + T.road.to : T.road.to + " → " + T.road.from) + ". A driver switch about every 2 hours, with fuel stops marked. Distances and times are estimates, so confirm the route in Maps.</p>" +
+      '<div class="filters"><button class="btn sm' + (out ? " on" : "") + '" data-dir="out">Outbound · Fri 12/19</button><button class="btn sm' + (!out ? " on" : "") + '" data-dir="ret">Return · Tue 12/23</button></div>' +
+      '<div class="card"><div class="grid" style="gap:10px">' +
+        '<label>Depart (' + startTz + ')<input type="time" id="rd-time" value="' + (out ? R.out : R.ret) + '"></label>' +
+        '<label>Avg speed incl. slow spots (mph)<input type="number" id="rd-speed" min="40" max="85" value="' + speed + '"></label>' +
+        '<label>First driver<input type="text" id="rd-d1" value="' + esc(R.d1) + '"></label>' +
+        '<label>Second driver<input type="text" id="rd-d2" value="' + esc(R.d2) + '"></label></div></div>' +
+      '<div class="sum"><div class="card"><b>' + totalMiles + '</b><span>Miles</span></div><div class="card"><b>' + fmtDur(driveMin) + '</b><span>Driving</span></div><div class="card"><b>' + fuel + '</b><span>Fuel stops</span></div></div>' +
+      '<div class="card"><div class="muted" style="font-size:.85rem">Estimated arrival</div><b style="font-family:var(--serif);font-size:1.6rem">' + fmtClock(last.arrive, last.tz) + "</b>" +
+        (dark ? '<p class="muted" style="margin:6px 0 0"><i class="bi bi-moon-stars"></i> That is after dark. The final climb over Ute Pass would be at night, so consider a 4:00 am start or the Plan B overnight in Trinidad.</p>' : "") + "</div>" +
+      '<div class="card"><ul class="timeline' + (out ? "" : "") + '">' + rows + "</ul></div>" +
+      '<div class="card"><h3>Fuel plan</h3><ul style="margin:0;padding-left:18px;color:var(--muted)"><li>Start every day with a full tank.</li><li>Fill up at every ⛽ stop. Never let it drop below ¼ tank between Amarillo and Trinidad (long, sparse stretch).</li><li>Check the Volvo\'s range display, and keep a buffer in winter. Heat and cold both cut range.</li><li>Fill up in Colorado Springs before Ute Pass (outbound) or before leaving the mountains (return).</li></ul></div>' +
+      '<div class="card"><h3>Plan B: bad weather</h3><p class="muted" style="margin:0">If Raton Pass or I-25 is closed or icy, overnight in Trinidad, CO (or Raton, NM) and finish in the morning. Check cotrip.org and nmroads.com at each fuel stop. The Airbnb allows check-in after 11:00 am, so a late arrival is fine; tell the host.</p></div>';
+    el.querySelectorAll("[data-dir]").forEach(function (b) { b.addEventListener("click", function () { state.road.dir = b.dataset.dir; save(); renderRoad(); }); });
+    el.querySelector("#rd-time").addEventListener("change", function (e) { if (e.target.value) state.road[out ? "out" : "ret"] = e.target.value; save(); renderRoad(); });
+    el.querySelector("#rd-speed").addEventListener("change", function (e) { state.road.speed = Math.max(40, Math.min(85, +e.target.value || 65)); save(); renderRoad(); });
+    el.querySelector("#rd-d1").addEventListener("change", function (e) { state.road.d1 = e.target.value.trim() || "Driver 1"; save(); renderRoad(); });
+    el.querySelector("#rd-d2").addEventListener("change", function (e) { state.road.d2 = e.target.value.trim() || "Driver 2"; save(); renderRoad(); });
   }
 
   /* ---------- Cozy ---------- */
@@ -424,6 +485,6 @@
   if (window.__snowRefresh) window.__snowRefresh(true);
 
   /* ---------- Init ---------- */
-  renderOverview(); renderItinerary(); renderCozy(); renderPlaces(); renderLooks(); renderBudget();
+  renderOverview(); renderItinerary(); renderRoad(); renderCozy(); renderPlaces(); renderLooks(); renderBudget();
   show(state.tab || "overview", true);
 })();
