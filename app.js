@@ -335,37 +335,7 @@
     })();
   })();
 
-  /* ---------- Design: palettes, fonts, scenes ---------- */
-  var PALETTES = [
-    { id: "alpine", name: "Alpine Dawn", c: ["#f4f7fa", "#4b7ba7", "#c4703a"] },
-    { id: "pine", name: "Pine & Pearl", c: ["#f5f2ea", "#2d5a43", "#a97f2f"] },
-    { id: "glacier", name: "Glacier", c: ["#f2f8fb", "#1d5f8f", "#d1655a"] },
-    { id: "aspen", name: "Aspen Gold", c: ["#faf6ee", "#a8741f", "#8c3b3b"] },
-    { id: "alpenglow", name: "Alpenglow", c: ["#fbf5f3", "#7a5c8a", "#cf7650"] },
-    { id: "midnight", name: "Midnight Cabin", c: ["#10151c", "#8fb0d8", "#f0a35e"] }
-  ];
-  var FONTS = [
-    { id: "classic", name: "Classic", h: "Cormorant Garamond", b: "DM Sans", ff: '"Cormorant Garamond", serif' },
-    { id: "editorial", name: "Editorial", h: "Playfair Display", b: "Inter", ff: '"Playfair Display", serif' },
-    { id: "modern", name: "Modern", h: "Outfit", b: "Outfit", ff: '"Outfit", sans-serif' },
-    { id: "rustic", name: "Rustic", h: "Fraunces", b: "Nunito Sans", ff: '"Fraunces", serif' },
-    { id: "romantic", name: "Romantic", h: "Bodoni Moda", b: "Jost", ff: '"Bodoni Moda", serif' }
-  ];
-  var SCENES = [
-    { id: "mountains", name: "Mountains" },
-    { id: "pines", name: "Pine forest" },
-    { id: "topo", name: "Topo lines" },
-    { id: "aurora", name: "Stars & aurora" },
-    { id: "minimal", name: "Clean (no art)" }
-  ];
-  var design = Object.assign({ palette: "alpine", font: "classic", scene: "mountains", snow: true }, state.design || {});
-
-  (function () { // allow ?palette=&font=&scene=&snow=0 in the URL (handy for sharing/previewing)
-    var q = new URLSearchParams(location.search);
-    ["palette", "font", "scene"].forEach(function (k) { if (q.get(k)) design[k] = q.get(k); });
-    if (q.get("snow") != null) design.snow = q.get("snow") !== "0";
-  })();
-
+  /* ---------- Hero scene: topo lines + mountains + pine forest ---------- */
   function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
   function treePath(x, base, h) {
     var w = h * .42, R = [], t, top, hw;
@@ -374,7 +344,7 @@
       R.push([x + hw, top + h * .33]);
       if (t < 2) R.push([x + hw * .4, top + h * .33]);
     }
-    var last = R[R.length - 1], pts = ["M" + x + " " + (base - h)];
+    var pts = ["M" + x + " " + (base - h)];
     R.forEach(function (p) { pts.push("L" + p[0].toFixed(1) + " " + p[1].toFixed(1)); });
     pts.push("L" + (x + w * .05) + " " + base, "L" + (x - w * .05) + " " + base);
     R.slice().reverse().forEach(function (p) { pts.push("L" + (2 * x - p[0]).toFixed(1) + " " + p[1].toFixed(1)); });
@@ -399,60 +369,18 @@
     });
     return '<svg class="topo" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice">' + d + "</svg>";
   }
-  function starsSvg() {
-    var r = rng(77), out = "";
-    for (var i = 0; i < 70; i++) out += '<circle cx="' + (r() * 100).toFixed(1) + '%" cy="' + (r() * 70).toFixed(1) + '%" r="' + (r() * 1.3 + .4).toFixed(1) + '"' + (i % 5 === 0 ? ' class="tw" style="animation-delay:' + (r() * 3).toFixed(1) + 's"' : "") + "/>";
-    return '<svg class="stars">' + out + "</svg>";
+  function buildScene() {
+    return topoSvg() +
+      '<svg class="mountains" viewBox="0 0 1200 260" preserveAspectRatio="none">' +
+      '<path class="m3" d="M0 190 L140 120 L230 165 L360 80 L470 160 L600 100 L720 170 L860 90 L980 160 L1100 115 L1200 170 V260 H0Z"/>' +
+      '<path class="m2" d="M0 220 L120 160 L260 210 L400 140 L540 215 L700 150 L830 210 L980 145 L1100 205 L1200 175 V260 H0Z"/>' +
+      treeRow("tree-back", 22, 232, 50, 85, 11) + treeRow("tree-mid", 18, 248, 60, 100, 23) + treeRow("tree-front", 12, 264, 70, 115, 37) +
+      '<rect class="ground" x="0" y="252" width="1200" height="12"/></svg>';
   }
-  function buildScene(id) {
-    var wrap = function (inner) { return '<svg class="mountains" viewBox="0 0 1200 260" preserveAspectRatio="none">' + inner + "</svg>"; };
-    if (id === "pines") return wrap(treeRow("tree-back", 30, 215, 60, 100, 11) + treeRow("tree-mid", 24, 238, 70, 120, 23) + treeRow("tree-front", 16, 262, 80, 135, 37) + '<rect class="ground" x="0" y="248" width="1200" height="14"/>');
-    if (id === "topo") return topoSvg();
-    if (id === "aurora") return '<div class="aurora"><i></i><i></i><i></i></div>' + starsSvg() + wrap('<path class="m3" d="M0 215 L140 170 L260 205 L420 150 L560 210 L720 160 L880 205 L1040 165 L1200 210 V260 H0Z"/><path class="m1" d="M0 245 L200 225 L420 245 L700 222 L960 245 L1200 230 V260 H0Z"/>');
-    if (id === "minimal") return "";
-    return wrap('<path class="m3" d="M0 190 L140 120 L230 165 L360 80 L470 160 L600 100 L720 170 L860 90 L980 160 L1100 115 L1200 170 V260 H0Z"/><path class="m2" d="M0 220 L120 160 L260 210 L400 140 L540 215 L700 150 L830 210 L980 145 L1100 205 L1200 175 V260 H0Z"/><path class="m1" d="M0 245 L160 205 L300 240 L470 195 L620 242 L800 200 L960 240 L1100 210 L1200 235 V260 H0Z"/>');
-  }
-  function applyDesign() {
-    var h = document.documentElement;
-    h.dataset.palette = design.palette; h.dataset.font = design.font; h.dataset.scene = design.scene;
-    document.getElementById("scene").innerHTML = buildScene(design.scene);
-    state.design = design; save();
-    if (window.__snowRefresh) window.__snowRefresh(design.snow);
-    var out = document.getElementById("dz-out");
-    if (out) out.textContent = "palette: " + design.palette + " · font: " + design.font + " · scene: " + design.scene + " · snow: " + (design.snow ? "on" : "off");
-    var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.content = getComputedStyle(h).getPropertyValue("--bg").trim() || m.content;
-  }
-  function buildPicker() {
-    var btn = document.createElement("button"); btn.id = "dz-btn"; btn.innerHTML = '<i class="bi bi-palette"></i> Design';
-    var panel = document.createElement("div"); panel.className = "dz-panel"; panel.id = "dz-panel";
-    function opts(title, items, key, render) {
-      return "<h4>" + title + '</h4><div class="dz-opts">' + items.map(function (it) {
-        return '<button class="dz-opt' + (design[key] === it.id ? " on" : "") + '" data-k="' + key + '" data-v="' + it.id + '">' + render(it) + "</button>";
-      }).join("") + "</div>";
-    }
-    function draw() {
-      panel.innerHTML =
-        opts("Colors", PALETTES, "palette", function (p) { return '<span class="dz-sw">' + p.c.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + "</span>" + p.name; }) +
-        opts("Fonts", FONTS, "font", function (f) { return '<span class="dz-font"><b style="font-family:' + f.ff + '">' + f.name + "</b><br><small>" + f.h + (f.h === f.b ? "" : " + " + f.b) + "</small></span>"; }) +
-        opts("Background art", SCENES, "scene", function (sc) { return sc.name; }) +
-        "<h4>Snow</h4>" + '<div class="dz-opts"><button class="dz-opt' + (design.snow ? " on" : "") + '" data-k="snow" data-v="1">Falling snow</button><button class="dz-opt' + (!design.snow ? " on" : "") + '" data-k="snow" data-v="0">No snow</button></div>' +
-        '<div class="dz-out" id="dz-out"></div>';
-      panel.querySelectorAll(".dz-opt").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var k = b.dataset.k; design[k] = k === "snow" ? b.dataset.v === "1" : b.dataset.v;
-          applyDesign(); draw();
-        });
-      });
-      applyDesign();
-    }
-    btn.addEventListener("click", function () { panel.classList.toggle("open"); });
-    document.body.appendChild(panel); document.body.appendChild(btn); draw();
-  }
+  document.getElementById("scene").innerHTML = buildScene();
+  if (window.__snowRefresh) window.__snowRefresh(true);
 
   /* ---------- Init ---------- */
   renderOverview(); renderItinerary(); renderCozy(); renderPlaces(); renderLooks(); renderBudget();
   show(state.tab || "overview", true);
-  applyDesign();
-  if (/[?&]design/.test(location.search)) buildPicker();
 })();
