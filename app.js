@@ -92,7 +92,7 @@
       '<h3 style="margin-top:22px">The days</h3>' + days +
       '<h3 style="margin-top:22px">Good to know</h3><div class="card"><ul style="margin:0;padding-left:18px;color:var(--muted)">' +
         "<li>Altitude is 8,000+ ft: hydrate, go easy the first evening.</li>" +
-        "<li>Driving the Santa Fe Hybrid from Round Rock (~900 mi, 14+ hrs). Leave early, and check cotrip.org and tires before the final climb over Ute Pass.</li>" +
+        "<li>Driving the Volvo XC60 from Round Rock (~900 mi, 14+ hrs). Leave early, and check cotrip.org and tires before the final climb over Ute Pass.</li>" +
         "<li>Closest big grocery stores are in Woodland Park (~20 min). Shop for the whole stay on arrival day.</li>" +
         "<li>Cell service is patchy; save directions offline.</li>" +
         "<li>Winter hours vary for parks and restaurants. Confirm before you go.</li>" +
