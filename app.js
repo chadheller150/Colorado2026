@@ -360,6 +360,12 @@
   ];
   var design = Object.assign({ palette: "alpine", font: "classic", scene: "mountains", snow: true }, state.design || {});
 
+  (function () { // allow ?palette=&font=&scene=&snow=0 in the URL (handy for sharing/previewing)
+    var q = new URLSearchParams(location.search);
+    ["palette", "font", "scene"].forEach(function (k) { if (q.get(k)) design[k] = q.get(k); });
+    if (q.get("snow") != null) design.snow = q.get("snow") !== "0";
+  })();
+
   function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
   function treePath(x, base, h) {
     var w = h * .42, R = [], t, top, hw;

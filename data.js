@@ -26,13 +26,14 @@ window.TRIP = {
       ]
     },
     {
-      id: "d20", short: "Sat 12/20", name: "Scenic Hike", date: "2026-12-20", icon: "bi-tree",
-      blurb: "One real hike, then back to the cabin for the cozy part.",
+      id: "d20", short: "Sat 12/20", name: "License + Scenic Hike", date: "2026-12-20", icon: "bi-file-earmark-heart",
+      blurb: "Pick up the marriage license in Colorado Springs, then head back for a hike and the cozy part.",
       items: [
-        { time: "Morning", title: "Slow breakfast", note: "Coffee by the window, check the forecast and trail conditions." },
-        { time: "Late morning", title: "Scenic hike: Mueller State Park (Outlook Ridge)", note: "Closest great winter hike (~25 min). Ridge views toward Pikes Peak and the Sangre de Cristos. Pack microspikes or traction, water, and a thermos. Colorado State Parks pass is needed at the gate. Backup: The Crags (Divide) or an easy loop at Florissant Fossil Beds.", place: "mueller" },
-        { time: "Afternoon", title: "Hot tub + movie", note: "Soak, then blankets and the first movie of the trip." },
-        { time: "Evening", title: "Cook a real dinner", note: "See the Cozy tab for the menu plan. Early night before the big day." }
+        { time: "Morning", title: "Early breakfast + head out", note: "Leave Florissant around 7:30–8:00 am (about an hour to Colorado Springs, via US-24 over Ute Pass; check road conditions first). Bring both photo IDs.", link: "https://www.cotrip.org" },
+        { time: "8:00 am – 1:00 pm", title: "Pick up the marriage license: El Paso County Clerk & Recorder, North – Union Town Center branch", note: "Aim to arrive early in the window so there's slack. Bring both IDs and any required info or payment, and confirm beforehand whether both of you must be present, whether it's walk-in or appointment, and what forms of payment they take. Keep the license safe and bring it on 12/21 for the officiant and photographer.", place: "clerk" },
+        { time: "Midday", title: "Lunch + top-up groceries in Colorado Springs", note: "You're already in the city, so grab lunch and any groceries you forgot (Whole Foods, Trader Joe's, Safeway, Costco)." },
+        { time: "Afternoon", title: "Scenic hike: Mueller State Park (Outlook Ridge)", note: "On the way back (~25 min from Florissant). Ridge views toward Pikes Peak and the Sangre de Cristos. Sunset is around 4:40 pm, so start by ~1:30–2:00 pm and keep it short. Pack microspikes, water, and a thermos. A Colorado State Parks pass is needed. If the license errand runs long or the weather is bad, move the hike to Mon 12/22 or do an easy loop at Florissant Fossil Beds instead.", place: "mueller" },
+        { time: "Evening", title: "Hot tub + movie, then cook dinner", note: "See the Cozy tab for the menu plan. Early night before the big day. Lay out outfits and rings." }
       ]
     },
     {
@@ -77,6 +78,7 @@ window.TRIP = {
     manitou:  { name: "Manitou Springs", lat: 38.8597, lng: -104.9172, type: "town", note: "Shops, mineral springs, and a short drive to Garden of the Gods." },
     gotg:     { name: "Garden of the Gods", lat: 38.8783, lng: -104.8697, type: "activity", note: "Free park; snow on red rock is a postcard." },
     gorge:    { name: "Royal Gorge Bridge & Park", lat: 38.4616, lng: -105.3253, type: "activity", note: "Suspension bridge over the Arkansas River. Confirm winter hours." },
+    clerk:    { name: "El Paso County Clerk & Recorder: North (Union Town Center)", lat: null, lng: null, q: "El Paso County Clerk and Recorder Union Town Center Colorado Springs", type: "activity", note: "Marriage license pickup, 12/20, 8 am–1 pm. Confirm address and hours." },
     cripple:  { name: "Cripple Creek", lat: 38.7466, lng: -105.1783, type: "town", note: "Historic mining town with wide mountain views." },
     ceremony: { name: "Ceremony location (TBD)", lat: null, lng: null, type: "base", note: "Add coordinates once decided." }
   },
@@ -100,7 +102,7 @@ window.TRIP = {
     { id: "gas", name: "Gas + tolls", amount: 0, paid: false, note: "Round Rock ⇄ Florissant, ~1,800 mi round trip" },
     { id: "photo", name: "Photographer", amount: 0, paid: false, note: "" },
     { id: "officiant", name: "Officiant", amount: 0, paid: false, note: "" },
-    { id: "license", name: "Marriage license", amount: 0, paid: false, note: "Colorado lets couples self-solemnize; confirm requirements with the county clerk." },
+    { id: "license", name: "Marriage license (El Paso County)", amount: 0, paid: false, note: "Pick up Sat 12/20, 8 am–1 pm. Confirm fee, accepted payment, and requirements with the clerk." },
     { id: "flowers", name: "Flowers / bouquet", amount: 0, paid: false, note: "" },
     { id: "dinner", name: "Celebration dinner", amount: 0, paid: false, note: "" },
     { id: "groceries", name: "Groceries + drinks", amount: 0, paid: false, note: "Woodland Park run" },
@@ -110,7 +112,7 @@ window.TRIP = {
   packing: {
     "Cold weather": ["Insulated winter coat", "Base layers", "Warm socks (wool)", "Waterproof boots with grip", "Gloves + beanie", "Scarf / neck gaiter", "Hand + toe warmers"],
     "Hiking": ["Hiking boots", "Microspikes / traction", "Daypack + water", "Thermos for hot drinks", "Trekking poles (optional)", "Sunglasses"],
-    "Elopement": ["Outfits (+ warm layer to wear over)", "Rings", "Marriage license / ID", "Dress shoes (and boots to walk in)", "Bouquet / boutonniere", "Vows", "Steamer or travel iron"],
+    "Elopement": ["Outfits (+ warm layer to wear over)", "Rings", "Both photo IDs (for the license pickup 12/20)", "Marriage license (pick up 12/20)", "Dress shoes (and boots to walk in)", "Bouquet / boutonniere", "Vows", "Steamer or travel iron"],
     "Cozy + hot tub": ["Swimsuits", "Slippers", "Robes / big towels", "Pajamas", "Books / downloads", "Speaker + playlist", "Cooking basics (spices, favorite knife)", "Drinks for the tub"],
     "Altitude + skin": ["Refillable water bottle", "Lip balm with SPF", "Moisturizer", "Sunscreen", "Pain reliever", "Saline nasal spray"],
     "Car": ["Cooler for the drive + groceries", "Ice scraper + brush", "Phone mounts + chargers", "Offline maps downloaded", "Snacks + water", "Emergency kit + blanket", "Winter-rated tires / chains check"]
