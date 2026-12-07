@@ -5,7 +5,7 @@ OUT="$PWD/.preview/shots"; mkdir -p "$OUT"
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 shoot() { # name query
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --window-size=1000,720 \
-    --virtual-time-budget=8000 --screenshot="$OUT/$1.png" "file://$PWD/.preview/index.html?$2&snow=0" >/dev/null 2>&1
+    --timeout=9000 --screenshot="$OUT/$1.png" "file://$PWD/index.html?$2&snow=0" >/dev/null 2>&1
   echo "done $1"
 }
 for p in alpine pine glacier aspen alpenglow midnight; do shoot "palette-$p" "palette=$p"; done
