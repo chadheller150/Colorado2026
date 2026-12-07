@@ -32,21 +32,21 @@ body {
 .hero {
   position: relative; z-index: 1; overflow: hidden; text-align: center;
   background: linear-gradient(180deg, var(--sky-a), var(--sky-b));
-  padding: 72px 20px 150px;
+  padding: 72px 20px 210px;
 }
 .scene { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.mountains { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 150px; }
+.mountains { position: absolute; left: 0; bottom: -1px; width: 100%; }
 .m1 { fill: var(--m1); } .m2 { fill: var(--m2); opacity: .8; } .m3 { fill: var(--m3); opacity: .55; }
 .m1 { fill: var(--bg); }
 .hero-inner { position: relative; max-width: 640px; margin: 0 auto; }
 .eyebrow { text-transform: uppercase; letter-spacing: .22em; font-size: .75rem; color: var(--muted); margin: 0 0 8px; }
 .hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(3.4rem, 12vw, 5.6rem); line-height: 1; margin: 0; letter-spacing: -.01em; }
-.hero .sub { font-family: var(--serif); font-style: var(--italic); font-size: 1.35rem; color: var(--muted); margin: 10px 0 24px; }
+.hero .sub { font-family: var(--sans); font-weight: 300; font-size: 1.15rem; letter-spacing: .01em; color: var(--muted); margin: 12px auto 26px; max-width: 34em; }
 .countdown { display: inline-flex; gap: 10px; }
 .cd { background: color-mix(in srgb, var(--surface) 80%, transparent); backdrop-filter: blur(6px); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; min-width: 66px; }
 .cd b { display: block; font-family: var(--serif); font-size: 1.7rem; font-weight: 600; line-height: 1.1; }
 .cd span { font-size: .65rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
-.cd-msg { font-family: var(--serif); font-size: 1.4rem; font-style: var(--italic); }
+.cd-msg { font-family: var(--serif); font-size: 1.4rem; }
 
 /* Tabs */
 .tabs {
@@ -151,7 +151,7 @@ textarea { min-height: 70px; resize: vertical; }
 .foot p { margin: 2px 0; }
 
 @media (max-width: 520px) {
-  .hero { padding-top: 56px; }
+  .hero { padding: 56px 20px 170px; }
   .row { grid-template-columns: 24px 1fr 90px 26px; }
   .add { grid-template-columns: 1fr 90px; }
   .add .btn { grid-column: 1 / -1; }
@@ -181,3 +181,8 @@ textarea { min-height: 70px; resize: vertical; }
 
 
 .topo { opacity: .3; }
+.cap { fill: #fff; opacity: .92; }
+.tree-back { fill: color-mix(in srgb, var(--spruce) 30%, var(--bg)); }
+.tree-mid { fill: color-mix(in srgb, var(--spruce) 52%, var(--bg)); }
+.tree-front { fill: color-mix(in srgb, var(--spruce) 78%, var(--bg)); }
+.m3 { fill: #a9b9ae; opacity: 1; } .m2 { fill: #86a08f; opacity: 1; }

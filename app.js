@@ -369,15 +369,58 @@
     });
     return '<svg class="topo" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice">' + d + "</svg>";
   }
+  function ridge(W, H, base, amp, step, seed) {
+    var r = rng(seed), pts = [[0, base - amp * (.15 + .3 * r())]], x = 0, up = true;
+    while (x < W) {
+      x += step * (.6 + .8 * r());
+      pts.push([Math.min(x, W), base - amp * (up ? .45 + .55 * r() : .02 + .28 * r())]);
+      up = !up;
+    }
+    return pts;
+  }
+  function ridgePath(pts, H) {
+    return "M0 " + H + pts.map(function (p) { return "L" + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("") + "L" + pts[pts.length - 1][0] + " " + H + "Z";
+  }
+  function snowCaps(pts, thresh) {
+    var d = "";
+    for (var i = 1; i < pts.length - 1; i++) {
+      var p = pts[i], l = pts[i - 1], n = pts[i + 1];
+      if (p[1] < l[1] && p[1] < n[1] && p[1] < thresh) {
+        var t = .26, lx = p[0] + (l[0] - p[0]) * t, ly = p[1] + (l[1] - p[1]) * t, rx = p[0] + (n[0] - p[0]) * t, ry = p[1] + (n[1] - p[1]) * t;
+        d += "M" + p[0].toFixed(1) + " " + p[1].toFixed(1) + "L" + rx.toFixed(1) + " " + ry.toFixed(1) +
+          "L" + (p[0] + (rx - p[0]) * .35).toFixed(1) + " " + (ry + 7).toFixed(1) +
+          "L" + (p[0] - (p[0] - lx) * .1).toFixed(1) + " " + (Math.max(ly, ry) + 12).toFixed(1) +
+          "L" + (p[0] - (p[0] - lx) * .55).toFixed(1) + " " + (ly + 6).toFixed(1) + "L" + lx.toFixed(1) + " " + ly.toFixed(1) + "Z";
+      }
+    }
+    return '<path class="cap" d="' + d + '"/>';
+  }
+  function treeLine(cls, W, base, hMin, hMax, gap, seed) {
+    var r = rng(seed), d = "", x = -10;
+    while (x < W + 10) { d += treePath(Math.round(x), base, hMin + r() * (hMax - hMin)); x += gap * (.55 + .9 * r()); }
+    return '<path class="' + cls + '" d="' + d + '"/>';
+  }
   function buildScene() {
-    return topoSvg() +
-      '<svg class="mountains" viewBox="0 0 1200 260" preserveAspectRatio="none">' +
-      '<path class="m3" d="M0 190 L140 120 L230 165 L360 80 L470 160 L600 100 L720 170 L860 90 L980 160 L1100 115 L1200 170 V260 H0Z"/>' +
-      '<path class="m2" d="M0 220 L120 160 L260 210 L400 140 L540 215 L700 150 L830 210 L980 145 L1100 205 L1200 175 V260 H0Z"/>' +
-      treeRow("tree-back", 22, 232, 50, 85, 11) + treeRow("tree-mid", 18, 248, 60, 100, 23) + treeRow("tree-front", 12, 264, 70, 115, 37) +
-      '<rect class="ground" x="0" y="252" width="1200" height="12"/></svg>';
+    var W = Math.max(320, document.documentElement.clientWidth), H = W < 600 ? 170 : W < 1100 ? 210 : 250, k = H / 250;
+    var far = ridge(W, H, H - 40 * k, 150 * k, 150 * k, 5), mid = ridge(W, H, H - 20 * k, 85 * k, 120 * k, 9);
+    var svg = '<svg class="mountains" style="height:' + H + 'px" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '">' +
+      '<path class="m3" d="' + ridgePath(far, H) + '"/>' + snowCaps(far, H - 95 * k) +
+      '<path class="m2" d="' + ridgePath(mid, H) + '"/>' +
+      treeLine("tree-back", W, H - 22 * k, 34 * k, 62 * k, 26 * k, 11) +
+      treeLine("tree-mid", W, H - 11 * k, 44 * k, 78 * k, 38 * k, 23) +
+      treeLine("tree-front", W, H + 2, 56 * k, 98 * k, 62 * k, 37) +
+      '<rect class="ground" x="0" y="' + (H - 6) + '" width="' + W + '" height="8"/></svg>';
+    return topoSvg() + svg;
   }
   document.getElementById("scene").innerHTML = buildScene();
+  var lastW = document.documentElement.clientWidth, rt;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () {
+      var w = document.documentElement.clientWidth;
+      if (Math.abs(w - lastW) > 40) { lastW = w; document.getElementById("scene").innerHTML = buildScene(); }
+    }, 200);
+  });
   if (window.__snowRefresh) window.__snowRefresh(true);
 
   /* ---------- Init ---------- */
