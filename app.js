@@ -150,7 +150,7 @@
     var items = d.items.map(function (it) {
       var p = it.place && T.places[it.place];
       var link = p && p.lat != null ? ' <a class="maplink" target="_blank" rel="noopener" href="' + mapsUrl(p) + '"><i class="bi bi-geo-alt"></i> ' + esc(p.name) + "</a>" : "";
-      if (it.link) link += ' <a class="maplink" target="_blank" rel="noopener" href="' + esc(it.link) + '"><i class="bi bi-box-arrow-up-right"></i> Road conditions</a>';
+      if (it.link) link += ' <a class="maplink" target="_blank" rel="noopener" href="' + esc(it.link) + '"><i class="bi bi-box-arrow-up-right"></i> ' + esc(it.linkLabel || "Road conditions") + '</a>';
       return '<li><div class="t">' + esc(it.time) + "</div><h4>" + esc(it.title) + link + "</h4><p>" + esc(it.note) + "</p></li>";
     }).join("");
     el.innerHTML =

@@ -36,6 +36,7 @@ window.TRIP = {
       blurb: "Rest up, pack, and leave around 10 pm Central for the overnight drive to Colorado Springs.",
       items: [
         { time: "Afternoon", title: "Nap or rest", note: "You'll be up all night, so both drivers should sleep or lie down in the afternoon." },
+        { time: "Before you leave (required)", title: "Complete the online marriage application", note: "El Paso County requires ALL couples to finish the online marriage application before coming in for the license. Do it before the trip, and screenshot or print the confirmation. Also print and fill out the Affidavit Concerning Social Security Number (and the Absentee Affidavit if it applies) from the clerk's Forms Library to save time at the counter. Bring both photo IDs and $30 (cash or card).", link: "https://clerk.elpasoco.com/marriage-licenses/", linkLabel: "Clerk's marriage page" },
         { time: "Evening", title: "Final pack + car check", note: "Full tank, tire pressure, cold-rated washer fluid, ice scraper, traction mats, cooler, snacks, phone chargers. Pack IDs, rings, outfits, and downloaded maps and movies." },
         { time: "~10:00 pm CT", title: "Leave Round Rock", note: "Switch drivers about every 2 hours. The Road Trip tab has every stop, fuel stop and estimated time. The overnight miles are flat Texas highway (I-35, US-287); you reach Raton Pass around mid-morning, in daylight.", link: "https://www.cotrip.org" }
       ]
@@ -46,7 +47,7 @@ window.TRIP = {
       items: [
         { time: "Overnight to morning", title: "Driving + driver switches", note: "Check cotrip.org and nmroads.com at the Clayton and Trinidad stops before Raton Pass and the I-25 stretch. Keep fuel above a quarter tank and eat at the Amarillo stop.", link: "https://www.cotrip.org" },
         { time: "Est. ~11:30 am – 12:30 pm MT", title: "Arrive in Colorado Springs", note: "An estimate; the Road Trip tab recalculates if you change the start time or speed. Plan to reach the clerk by noon at the latest." },
-        { time: "8:00 am – 1:00 pm", title: "Pick up the marriage license: El Paso County Clerk & Recorder, North – Union Town Center branch", note: "Confirm this branch is open Saturday 12/19 before you leave; I couldn't verify it. If it's closed, the fallback is Monday 12/21 morning, with the ceremony that afternoon. The license has to be issued before the ceremony. Bring both photo IDs, and confirm whether both of you must be present, the fee, and the accepted payment. Keep the license safe and bring it on 12/21.", place: "clerk" },
+        { time: "8:00 am – 1:00 pm (Saturdays)", title: "Pick up the marriage license: El Paso County Clerk & Recorder, North Office (Union Town Center)", note: "Confirmed on the clerk's website: the North Office issues licenses on Saturdays 8:00 am – 1:00 pm. No appointment needed, but you must have completed the online marriage application beforehand (see Fri 12/18). Fee is $30, cash or debit/credit card only. Limit your party to four. The license is valid on issue and must be used in Colorado within 35 days. Keep it safe and bring it on 12/21. Fallback: the main office is open Mon–Fri 8:00 am – 4:30 pm (until 4:00 pm Fridays), so Mon 12/21 morning works too.", place: "clerk", link: "https://clerk.elpasoco.com/marriage-licenses/", linkLabel: "Clerk's marriage page" },
         { time: "After the clerk", title: "Trader Joe's for flowers (and snacks)", note: "Pick up the bouquet and any extra flowers for the ceremony; choose the Trader Joe's closest to the clerk's office (confirm the address and hours). Selection varies and they don't do custom orders, so have a backup (a grocery-store floral counter or a local florist). Keep stems in water and out of the cold trunk, and trim and rest them in fresh water at the Airbnb.", place: "tj" },
         { time: "Midday", title: "Fuel + groceries", note: "Fill up before Ute Pass. Shop in Colorado Springs (Whole Foods, Safeway, Costco) or in Woodland Park (Safeway, Walmart), which is closest to Florissant (~20 min). Confirm hours.", place: "grocery" },
         { time: "~2:00 – 3:00 pm", title: "Check in at the Airbnb", note: "Check-in is after 11 am. Unpack groceries, confirm the door code and hot tub and heat instructions, and message the host.", place: "home" },
@@ -89,6 +90,7 @@ window.TRIP = {
       id: "d23", short: "Wed 12/23", name: "Departure", date: "2026-12-23", icon: "bi-box-arrow-right",
       blurb: "One last slow morning before the drive home.",
       items: [
+        { time: "Within 63 days", title: "Send the signed license back", note: "After the ceremony, the completed license must reach the El Paso County Recording Department within 63 days (a late fee applies after that). Mail it to: El Paso County Recording Department, P.O. Box 2007, Colorado Springs, CO 80901-2007, or drop it at the clerk's office on the way home. It needs the county and location of the ceremony, the date, and the officiant's signature and title (confirm what applies if you self-solemnize). Photograph it before mailing and consider tracked mail." },
         { time: "Morning", title: "Breakfast + pack up", note: "Strip beds if required, empty the fridge, check every drawer and the hot tub cover." },
         { time: "Check-out", title: "Check out", note: "Confirm the Airbnb checkout time and any leave-it-clean rules (trash, hot tub cover, thermostat)." },
         { time: "Early", title: "Drive home to Round Rock", note: "Same ~950 miles / 14+ hours (see the Road Trip tab), so plan an early start (Texas is an hour ahead, so you arrive late). Check cotrip.org and nmroads.com first and fill up in Colorado Springs. Consider leaving 12/22 evening or splitting the drive at Amarillo if conditions look rough." }
@@ -105,7 +107,7 @@ window.TRIP = {
     manitou:  { name: "Manitou Springs", lat: 38.8597, lng: -104.9172, type: "town", note: "Shops, mineral springs, and a short drive to Garden of the Gods." },
     gotg:     { name: "Garden of the Gods", lat: 38.8783, lng: -104.8697, type: "activity", note: "Free park; snow on red rock is a postcard." },
     gorge:    { name: "Royal Gorge Bridge & Park", lat: 38.4616, lng: -105.3253, type: "activity", note: "Suspension bridge over the Arkansas River. Confirm winter hours." },
-    clerk:    { name: "El Paso County Clerk & Recorder: North (Union Town Center)", lat: null, lng: null, q: "El Paso County Clerk and Recorder Union Town Center Colorado Springs", type: "activity", note: "Marriage license pickup, 12/20, 8 am–1 pm. Confirm address and hours." },
+    clerk:    { name: "El Paso County Clerk & Recorder: North (Union Town Center)", lat: null, lng: null, q: "El Paso County Clerk and Recorder Union Town Center Colorado Springs", type: "activity", note: "Marriage license pickup, Sat 12/19, 8 am–1 pm (North Office). Online application must be done first. $30." },
     tj:       { name: "Trader Joe's (Colorado Springs)", lat: null, lng: null, q: "Trader Joe's Colorado Springs CO", type: "town", note: "Flowers for the ceremony, 12/20. Confirm which location and hours.", },
     cripple:  { name: "Cripple Creek", lat: 38.7466, lng: -105.1783, type: "town", note: "Historic mining town with wide mountain views." },
     ceremony: { name: "Ceremony location (TBD)", lat: null, lng: null, type: "base", note: "Add coordinates once decided." }
@@ -131,7 +133,7 @@ window.TRIP = {
     { id: "gas", name: "Gas + tolls", amount: 0, paid: false, note: "Round Rock ⇄ Florissant, ~1,900 mi round trip" },
     { id: "photo", name: "Photographer", amount: 0, paid: false, note: "" },
     { id: "officiant", name: "Officiant", amount: 0, paid: false, note: "" },
-    { id: "license", name: "Marriage license (El Paso County)", amount: 0, paid: false, note: "Pick up Sat 12/19, 8 am–1 pm (confirm Saturday hours). Confirm fee, accepted payment, and requirements with the clerk." },
+    { id: "license", name: "Marriage license (El Paso County)", amount: 30, paid: false, note: "Pick up Sat 12/19, 8 am–1 pm (confirm Saturday hours). Confirm fee, accepted payment, and requirements with the clerk." },
     { id: "flowers", name: "Flowers / bouquet", amount: 0, paid: false, note: "Trader Joe's, Colorado Springs, Sat 12/19" },
     { id: "dinner", name: "Celebration dinner", amount: 0, paid: false, note: "" },
     { id: "groceries", name: "Groceries + drinks", amount: 0, paid: false, note: "Woodland Park run" },
@@ -141,7 +143,7 @@ window.TRIP = {
   packing: {
     "Cold weather": ["Insulated winter coat", "Base layers", "Warm socks (wool)", "Waterproof boots with grip", "Gloves + beanie", "Scarf / neck gaiter", "Hand + toe warmers"],
     "Hiking": ["Hiking boots", "Microspikes / traction", "Daypack + water", "Thermos for hot drinks", "Trekking poles (optional)", "Sunglasses"],
-    "Elopement": ["Outfits (+ warm layer to wear over)", "Rings", "Both photo IDs (for the license pickup 12/20)", "Marriage license (pick up 12/20)", "Dress shoes (and boots to walk in)", "Bouquet / boutonniere", "Vows", "Steamer or travel iron"],
+    "Elopement": ["Outfits (+ warm layer to wear over)", "Rings", "Both photo IDs (for the license pickup 12/19)", "Marriage license (pick up 12/19)", "Online marriage application confirmation + SSN affidavit (printed)", "$30 for the license (cash or card)", "Dress shoes (and boots to walk in)", "Bouquet / boutonniere", "Vows", "Steamer or travel iron"],
     "Cozy + hot tub": ["Swimsuits", "Slippers", "Robes / big towels", "Pajamas", "Books / downloads", "Speaker + playlist", "Cooking basics (spices, favorite knife)", "Drinks for the tub"],
     "Altitude + skin": ["Refillable water bottle", "Lip balm with SPF", "Moisturizer", "Sunscreen", "Pain reliever", "Saline nasal spray"],
     "Car": ["Cooler for the drive + groceries", "Ice scraper + brush", "Phone mounts + chargers", "Offline maps downloaded", "Snacks + water", "Emergency kit + blanket", "Tires: winter-rated (mountain-snowflake or M+S marking) with at least 3/16\" tread (Colorado Traction Law)", "Volvo is FWD: go slow on Raton and Ute Pass, keep the tank over half, cold-rated washer fluid", "Traction mats (cheap backup if stuck)", "Know where the Off Road mode button is (check the owner's manual for when to use it)"]
