@@ -213,13 +213,13 @@
   }
   function renderRoad() {
     var el = document.getElementById("p-road");
-    var R = state.road = Object.assign({ dir: "out", out: "05:00", ret: "05:00", speed: 65, mode: "relaxed", target: "17:00", d1: "Driver 1", d2: "Driver 2" }, state.road || {});
+    var R = state.road = Object.assign({ dir: "out", out: "22:00", ret: "05:00", speed: 67, mode: "quick", target: "15:00", d1: "Driver 1", d2: "Driver 2" }, state.road || {});
     var out = R.dir === "out";
     var stops = T.road.stops.slice(); if (!out) stops.reverse();
     var startTz = stops[0].tz, hm = (out ? R.out : R.ret).split(":"), dep = (+hm[0]) * 60 + (+hm[1] || 0);
     var speed = Math.max(40, Math.min(85, +R.speed || 65));
     var quick = R.mode === "quick";
-    var dur = function (s) { return quick && s.q != null ? s.q : s.min; };
+    var dur = function (s) { if (!out && s.rmin != null) return s.rmin; return quick && s.q != null ? s.q : s.min; };
     var tot = 0;
     stops.forEach(function (s, k) { if (k > 0) tot += Math.round(Math.abs(s.mile - stops[k - 1].mile) / speed * 60); if (k > 0 && k < stops.length - 1) tot += dur(s); });
     var endTz = stops[stops.length - 1].tz, tg = (R.target || "17:00").split(":");
@@ -237,6 +237,8 @@
       if (s.kinds.indexOf("fuel") > -1) { badges += '<span class="pill ember"><i class="bi bi-fuel-pump"></i> Fuel</span> '; fuel++; }
       if (s.kinds.indexOf("fuel?") > -1) badges += '<span class="pill ember"><i class="bi bi-fuel-pump"></i> Fuel if &lt; ½ tank</span> ';
       if (s.kinds.indexOf("meal") > -1) badges += '<span class="pill spruce"><i class="bi bi-cup-hot"></i> Meal</span> ';
+      if (out && s.kinds.indexOf("license") > -1) badges += '<span class="pill ember"><i class="bi bi-file-earmark-heart"></i> License</span> ';
+      if (out && s.kinds.indexOf("flowers") > -1) badges += '<span class="pill spruce"><i class="bi bi-flower1"></i> Flowers</span> ';
       if (s.kinds.indexOf("grocery") > -1) badges += '<span class="pill spruce"><i class="bi bi-basket"></i> Groceries</span> ';
       var driver = "";
       if (!isLast) { var who = legNo % 2 === 0 ? R.d1 : R.d2; driver = isFirst ? "Starts driving: " + who : "Switch: " + who + " takes the wheel"; legNo++; }
@@ -250,16 +252,16 @@
       last = { arrive: arrive, tz: s.tz };
     });
     var legs = stops.length - 1;
-    var dark = out && last.arrive >= 16 * 60 + 45;
+    var tod = ((last.arrive % 1440) + 1440) % 1440, dark = out && (tod >= 16 * 60 + 45 || tod < 7 * 60);
     el.innerHTML = '<h2>Road Trip</h2><p class="lede">' + esc(out ? T.road.from + " → " + T.road.to : T.road.to + " → " + T.road.from) + ". A driver switch about every 2 hours, with fuel stops marked. Distances and times are estimates, so confirm the route in Maps.</p>" +
-      '<div class="filters"><button class="btn sm' + (out ? " on" : "") + '" data-dir="out">Outbound · Sat 12/19</button><button class="btn sm' + (!out ? " on" : "") + '" data-dir="ret">Return · Wed 12/23</button></div>' +
+      '<div class="filters"><button class="btn sm' + (out ? " on" : "") + '" data-dir="out">Outbound · leave Fri 12/18 night</button><button class="btn sm' + (!out ? " on" : "") + '" data-dir="ret">Return · Wed 12/23</button></div>' +
       '<div class="filters"><button class="btn sm' + (!quick ? " on" : "") + '" data-mode="relaxed">Relaxed stops</button><button class="btn sm' + (quick ? " on" : "") + '" data-mode="quick">Quick stops (fuel + switch only)</button></div>' +
       '<div class="card"><div class="grid" style="gap:10px">' +
         '<label>Depart (' + startTz + ')<input type="time" id="rd-time" value="' + (out ? R.out : R.ret) + '"></label>' +
         '<label>Avg speed incl. slow spots (mph)<input type="number" id="rd-speed" min="40" max="85" value="' + speed + '"></label>' +
         '<label>First driver<input type="text" id="rd-d1" value="' + esc(R.d1) + '"></label>' +
         '<label>Second driver<input type="text" id="rd-d2" value="' + esc(R.d2) + '"></label></div>' +
-        '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)"><div class="grid" style="gap:10px;align-items:end"><label>Want to arrive by (' + endTz + ')<input type="time" id="rd-target" value="' + esc(R.target || "17:00") + '"></label>' +
+        '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)"><div class="grid" style="gap:10px;align-items:end"><label>Want to arrive in ' + (out ? 'Florissant' : 'Round Rock') + ' by (' + endTz + ')<input type="time" id="rd-target" value="' + esc(R.target || "17:00") + '"></label>' +
         '<div><b>Depart at ' + fmtClock(reqDep, startTz) + '</b><div class="muted" style="font-size:.85rem">with ' + fmtDur(tot) + " total (driving + stops) at " + speed + ' mph</div></div></div>' +
         '<button class="btn sm" id="rd-use" style="margin-top:10px">Use this departure time</button></div></div>' +
       '<div class="sum"><div class="card"><b>' + totalMiles + '</b><span>Miles</span></div><div class="card"><b>' + fmtDur(driveMin) + '</b><span>Driving</span></div><div class="card"><b>' + fuel + '</b><span>Fuel stops</span></div></div>' +
@@ -267,10 +269,11 @@
         (dark ? '<p class="muted" style="margin:6px 0 0"><i class="bi bi-moon-stars"></i> That is after dark. The final climb over Ute Pass would be at night, so consider a 4:00 am start or the Plan B overnight in Trinidad.</p>' : "") + "</div>" +
       '<div class="card"><ul class="timeline' + (out ? "" : "") + '">' + rows + "</ul></div>" +
       '<div class="card"><h3>Fuel plan</h3><ul style="margin:0;padding-left:18px;color:var(--muted)"><li>Start every day with a full tank.</li><li>Fill up at every ⛽ stop. Never let it drop below ¼ tank between Amarillo and Trinidad (long, sparse stretch).</li><li>Check the Volvo\'s range display, and keep a buffer in winter. Heat and cold both cut range.</li><li>Fill up in Colorado Springs before Ute Pass (outbound) or before leaving the mountains (return).</li></ul></div>' +
-      '<div class="card"><h3>If a 5 pm arrival matters</h3><ul style="margin:0;padding-left:18px;color:var(--muted)">' +
-        '<li><b>One long day:</b> use Quick stops and about 70 mph average, and leave around 2:30–3:00 am Central. It works on paper but leaves no slack for weather, and 70 mph is optimistic with winter conditions over Raton Pass.</li>' +
-        '<li><b>Split the drive:</b> overnight in Amarillo (about 520 mi, roughly 8 hours). Leave there around 8 am Central the next morning and you would reach Florissant mid-afternoon Mountain. Needs a hotel night, and the Airbnb check-in is still Sat 12/19.</li>' +
-        '<li><b>Leave at 5 am and arrive late (~10 pm):</b> the least stressful drive, with check-in after 11 am and the last stretch in the dark.</li></ul></div>' +
+      (out ? '<div class="card"><h3>The plan: night drive</h3><ul style="margin:0;padding-left:18px;color:var(--muted)">' +
+        '<li>Leave about 10:00 pm Central Friday, and use Quick stops so you reach Colorado Springs before the clerk closes (the "Colorado Springs" stop includes about 2 hours for the license, flowers and groceries).</li>' +
+        '<li>The dark hours are flat Texas highway. Raton Pass should be mid-morning in daylight; confirm conditions at the Clayton and Trinidad stops.</li>' +
+        '<li>Both drivers should rest on Friday afternoon. Swap every ~2 hours, and swap sooner if the driver is drowsy. Pull over for a real nap if needed.</li>' +
+        '<li>If you are running late, the 1:00 pm clerk close is the deadline. Stay safe instead of rushing; the fallback is the clerk on Monday 12/21 morning.</li></ul></div>' : '') +
       '<div class="card"><h3>Plan B: bad weather</h3><p class="muted" style="margin:0">If Raton Pass or I-25 is closed or icy, overnight in Trinidad, CO (or Raton, NM) and finish in the morning. Check cotrip.org and nmroads.com at each fuel stop. The Airbnb allows check-in after 11:00 am, so a late arrival is fine; tell the host.</p></div>';
     el.querySelectorAll("[data-dir]").forEach(function (b) { b.addEventListener("click", function () { state.road.dir = b.dataset.dir; save(); renderRoad(); }); });
     el.querySelectorAll("[data-mode]").forEach(function (b) { b.addEventListener("click", function () { state.road.mode = b.dataset.mode; save(); renderRoad(); }); });

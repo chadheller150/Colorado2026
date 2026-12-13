@@ -25,34 +25,42 @@ window.TRIP = {
       { name: "Amarillo, TX", mile: 520, tz: "CT", q: 20, min: 45, kinds: ["fuel", "meal"], note: "Lunch and fill up. Don't skip fuel: stations thin out after here.", ret: "Lunch and fill up. Don't skip fuel." },
       { name: "Clayton, NM (US-87)", mile: 670, tz: "MT", q: 8, min: 15, kinds: ["fuel?"], note: "Remote stretch. Fuel here if you're below half a tank. Colorado and New Mexico are on Mountain Time (1 hr behind Texas).", ret: "Fuel here if below half a tank. Switching back to Central Time soon." },
       { name: "Trinidad, CO (I-25)", mile: 780, tz: "MT", q: 15, min: 25, kinds: ["fuel"], note: "Fuel up after Raton Pass. Check I-25 and Raton Pass conditions before continuing. Overnight here is the Plan B in bad weather.", ret: "Fuel up before Raton Pass. Check conditions first." },
-      { name: "Colorado Springs, CO", mile: 915, tz: "MT", q: 20, min: 50, kinds: ["fuel", "grocery"], note: "Fill up before Ute Pass. Groceries here (Costco, Whole Foods, Trader Joe's, Safeway) only work if you arrive before closing; on a full-day drive you may land after 8 pm, and many stores close 8:30–10 pm, so check hours. Safeway or Walmart usually stay open latest. Backup: do the big shop on Sun 12/20 on the license trip.", ret: "Last fuel stop in a big city. Fill up before heading out." },
+      { name: "Colorado Springs, CO (license + flowers)", mile: 915, tz: "MT", q: 120, min: 120, rmin: 30, kinds: ["fuel", "license", "flowers", "grocery"], note: "Clerk's office for the license (8 am – 1 pm; confirm Saturday hours), Trader Joe's for flowers, fuel, and groceries. Budget about 2 hours. Fill up before Ute Pass.", ret: "Last fuel stop in a big city. Fill up before heading out." },
       { name: "Florissant, CO (Airbnb)", mile: 955, tz: "MT", min: 0, kinds: [], note: "Ute Pass on US-24 for the last stretch. Take it slowly if it's dark or icy.", ret: "Check-out, then start the drive." }
     ]
   },
 
   days: [
     {
-      id: "d19", short: "Sat 12/19", name: "Arrival", date: "2026-12-19", icon: "bi-car-front",
-      blurb: "Drive in, stock the kitchen, and settle in. Nothing scheduled after check-in.",
+      id: "d18", short: "Fri 12/18", name: "Night Drive", date: "2026-12-18", icon: "bi-moon-stars",
+      blurb: "Rest up, pack, and leave around 10 pm Central for the overnight drive to Colorado Springs.",
       items: [
-        { time: "~4:30–5:00 am CT", title: "Leave Round Rock", note: "About 950 miles, roughly 14.5+ hours of driving before stops (confirm in Maps). See the Road Trip tab for the stop-by-stop plan. Likely route: Amarillo, then Raton NM / Trinidad CO, I-25 north to Colorado Springs, then US-24 west to Florissant. Colorado is one hour behind Texas, which helps." },
-        { time: "En route", title: "Fuel + food stops", note: "Plan fuel at Amarillo and again in Raton or Trinidad. Fill up in Colorado Springs before the climb. Pack snacks and a cooler so stops stay short." },
-        { time: "Roads", title: "Check winter road conditions", note: "Check cotrip.org (CO) and nmroads.com (NM) the night before and that morning. Colorado's Traction Law can be activated on mountain highways in storms. Your winter-rated tires should satisfy it, but check the tread and markings. Raton Pass and Ute Pass can ice over, and arriving after dark means doing Ute Pass in the dark. Consider an overnight in Trinidad or Colorado Springs if the weather is bad.", link: "https://www.cotrip.org" },
-        { time: "Evening", title: "Big grocery run on the way in", note: "You'll likely arrive in the evening, so stock up in Colorado Springs (Costco, Whole Foods, Trader Joe's, Safeway) on the way, or Woodland Park (Safeway, Walmart Supercenter, ~20 min from Florissant). Confirm closing times. Buy everything for the stay: breakfasts, dinners, snacks, drinks, cocoa.", place: "grocery" },
-        { time: "Arrival", title: "Check in at the Airbnb", note: "Check-in is after 11:00 am, so no rush. Confirm the door code, heat/fireplace and hot tub instructions, and the driveway snow plan. Message the host if you'll arrive after dark.", place: "home" },
-        { time: "Night", title: "Easy dinner in + first hot tub soak", note: "Keep it simple (or grab food on the way in), hydrate, and take it easy at altitude after a long drive." }
+        { time: "Afternoon", title: "Nap or rest", note: "You'll be up all night, so both drivers should sleep or lie down in the afternoon." },
+        { time: "Evening", title: "Final pack + car check", note: "Full tank, tire pressure, cold-rated washer fluid, ice scraper, traction mats, cooler, snacks, phone chargers. Pack IDs, rings, outfits, and downloaded maps and movies." },
+        { time: "~10:00 pm CT", title: "Leave Round Rock", note: "Switch drivers about every 2 hours. The Road Trip tab has every stop, fuel stop and estimated time. The overnight miles are flat Texas highway (I-35, US-287); you reach Raton Pass around mid-morning, in daylight.", link: "https://www.cotrip.org" }
       ]
     },
     {
-      id: "d20", short: "Sun 12/20", name: "License + Scenic Hike", date: "2026-12-20", icon: "bi-file-earmark-heart",
-      blurb: "Pick up the marriage license in Colorado Springs, then head back for a hike and the cozy part.",
+      id: "d19", short: "Sat 12/19", name: "License + Arrival", date: "2026-12-19", icon: "bi-file-earmark-heart",
+      blurb: "Arrive in Colorado Springs, pick up the license, grab flowers and groceries, then check in and rest.",
       items: [
-        { time: "Morning", title: "Early breakfast + head out", note: "Leave Florissant around 7:30–8:00 am (about an hour to Colorado Springs, via US-24 over Ute Pass; check road conditions first). Bring both photo IDs.", link: "https://www.cotrip.org" },
-        { time: "8:00 am – 1:00 pm", title: "Pick up the marriage license: El Paso County Clerk & Recorder, North – Union Town Center branch", note: "HEADS UP: 12/20 is a Sunday, and county clerk offices are usually closed on weekends, so confirm this branch is actually open that day. The license has to be issued BEFORE the ceremony, so if it is closed, the safest plan is picking it up Monday 12/21 morning and holding the ceremony that afternoon. Aim to arrive early in the window so there's slack. Bring both IDs and any required info or payment, and confirm beforehand whether both of you must be present, whether it's walk-in or appointment, and what forms of payment they take. Keep the license safe and bring it on 12/21 for the officiant and photographer.", place: "clerk" },
-        { time: "After the clerk", title: "Trader Joe's for flowers (and snacks)", note: "Pick up the bouquet and any extra flowers for tomorrow here; pick the Trader Joe's closest to the clerk's office (confirm the address and hours). Selection varies and they don't do custom orders, so go early and have a backup (a grocery-store floral counter or a local florist). Ask for fresh stock, keep the stems in water, and keep them out of the cold car trunk. Trim and rest them in water at the Airbnb tonight.", place: "tj" },
-        { time: "Midday", title: "Lunch + top-up groceries in Colorado Springs", note: "You're already in the city, so grab lunch and any groceries you forgot (Whole Foods, Trader Joe's, Safeway, Costco)." },
-        { time: "Afternoon", title: "Scenic hike: Mueller State Park (Outlook Ridge)", note: "On the way back (~25 min from Florissant). Ridge views toward Pikes Peak and the Sangre de Cristos. Sunset is around 4:40 pm, so start by ~1:30–2:00 pm and keep it short. Pack microspikes, water, and a thermos. A Colorado State Parks pass is needed. If the license errand runs long or the weather is bad, move the hike to Tue 12/22 or do an easy loop at Florissant Fossil Beds instead.", place: "mueller" },
-        { time: "Evening", title: "Hot tub + movie, then cook dinner", note: "See the Cozy tab for the menu plan. Early night before the big day. Lay out outfits and rings." }
+        { time: "Overnight to morning", title: "Driving + driver switches", note: "Check cotrip.org and nmroads.com at the Clayton and Trinidad stops before Raton Pass and the I-25 stretch. Keep fuel above a quarter tank and eat at the Amarillo stop.", link: "https://www.cotrip.org" },
+        { time: "Est. ~11:30 am – 12:30 pm MT", title: "Arrive in Colorado Springs", note: "An estimate; the Road Trip tab recalculates if you change the start time or speed. Plan to reach the clerk by noon at the latest." },
+        { time: "8:00 am – 1:00 pm", title: "Pick up the marriage license: El Paso County Clerk & Recorder, North – Union Town Center branch", note: "Confirm this branch is open Saturday 12/19 before you leave; I couldn't verify it. If it's closed, the fallback is Monday 12/21 morning, with the ceremony that afternoon. The license has to be issued before the ceremony. Bring both photo IDs, and confirm whether both of you must be present, the fee, and the accepted payment. Keep the license safe and bring it on 12/21.", place: "clerk" },
+        { time: "After the clerk", title: "Trader Joe's for flowers (and snacks)", note: "Pick up the bouquet and any extra flowers for the ceremony; choose the Trader Joe's closest to the clerk's office (confirm the address and hours). Selection varies and they don't do custom orders, so have a backup (a grocery-store floral counter or a local florist). Keep stems in water and out of the cold trunk, and trim and rest them in fresh water at the Airbnb.", place: "tj" },
+        { time: "Midday", title: "Fuel + groceries", note: "Fill up before Ute Pass. Shop in Colorado Springs (Whole Foods, Safeway, Costco) or in Woodland Park (Safeway, Walmart), which is closest to Florissant (~20 min). Confirm hours.", place: "grocery" },
+        { time: "~2:00 – 3:00 pm", title: "Check in at the Airbnb", note: "Check-in is after 11 am. Unpack groceries, confirm the door code and hot tub and heat instructions, and message the host.", place: "home" },
+        { time: "Evening", title: "Nap, hot tub, easy dinner", note: "You'll be wiped out. Keep dinner simple, hydrate (8,200 ft), and sleep early." }
+      ]
+    },
+    {
+      id: "d20", short: "Sun 12/20", name: "Scenic Hike", date: "2026-12-20", icon: "bi-tree",
+      blurb: "A well-rested morning, one scenic hike, then the cozy part.",
+      items: [
+        { time: "Morning", title: "Slow breakfast", note: "Coffee by the window, and check the forecast and trail conditions." },
+        { time: "Late morning", title: "Scenic hike: Mueller State Park (Outlook Ridge)", note: "Closest great winter hike (~25 min). Ridge views toward Pikes Peak and the Sangre de Cristos. Pack microspikes, water, and a thermos. A Colorado State Parks pass is needed. Sunset is around 4:40 pm, so be off the trail by mid-afternoon. Backup: an easy loop at Florissant Fossil Beds.", place: "mueller" },
+        { time: "Afternoon", title: "Hot tub + movie", note: "Soak, then blankets and the first movie of the trip." },
+        { time: "Evening", title: "Cook a real dinner", note: "See the Cozy tab for the menu plan. Early night before the big day. Lay out outfits and rings, and put the flowers in fresh water." }
       ]
     },
     {
@@ -110,7 +118,7 @@ window.TRIP = {
     { cat: "Do", name: "Wilkerson Pass overlook", where: "wilkerson", detail: "Easy, free, wide-open views, right down the road." },
     { cat: "Do", name: "Florissant Fossil Beds", where: "fossil", detail: "Flat and quiet. A backup walk if the hike gets canceled." },
     { cat: "Do", name: "Cripple Creek", where: "cripple", detail: "Old gold-rush streets and views." },
-    { cat: "Do", name: "Trader Joe's flowers + snacks", where: "tj", detail: "Sun 12/20 after the license pickup. Bouquet for the ceremony, plus easy cozy-night snacks." },
+    { cat: "Do", name: "Trader Joe's flowers + snacks", where: "tj", detail: "Sat 12/19 after the license pickup. Bouquet for the ceremony, plus easy cozy-night snacks." },
     { cat: "Eat", name: "Stock-up grocery run", where: "grocery", detail: "Safeway / Walmart in Woodland Park on arrival day. Plan every meal first." },
     { cat: "Eat", name: "Manitou Springs dinner", where: "manitou", detail: "Optional night out on Tue 12/22 if you don't feel like cooking." },
     { cat: "Eat", name: "Elopement dinner", where: "home", detail: "Decide: reservation, caterer, private chef, or cook at the cabin." },
@@ -123,8 +131,8 @@ window.TRIP = {
     { id: "gas", name: "Gas + tolls", amount: 0, paid: false, note: "Round Rock ⇄ Florissant, ~1,900 mi round trip" },
     { id: "photo", name: "Photographer", amount: 0, paid: false, note: "" },
     { id: "officiant", name: "Officiant", amount: 0, paid: false, note: "" },
-    { id: "license", name: "Marriage license (El Paso County)", amount: 0, paid: false, note: "Pick up Sun 12/20, 8 am–1 pm. Confirm fee, accepted payment, and requirements with the clerk." },
-    { id: "flowers", name: "Flowers / bouquet", amount: 0, paid: false, note: "Trader Joe's, Colorado Springs, Sun 12/20" },
+    { id: "license", name: "Marriage license (El Paso County)", amount: 0, paid: false, note: "Pick up Sat 12/19, 8 am–1 pm (confirm Saturday hours). Confirm fee, accepted payment, and requirements with the clerk." },
+    { id: "flowers", name: "Flowers / bouquet", amount: 0, paid: false, note: "Trader Joe's, Colorado Springs, Sat 12/19" },
     { id: "dinner", name: "Celebration dinner", amount: 0, paid: false, note: "" },
     { id: "groceries", name: "Groceries + drinks", amount: 0, paid: false, note: "Woodland Park run" },
     { id: "activities", name: "Activities / park fees", amount: 0, paid: false, note: "State park pass, Royal Gorge, etc." }
