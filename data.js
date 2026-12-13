@@ -25,14 +25,14 @@ window.TRIP = {
       { name: "Amarillo, TX", mile: 520, tz: "CT", q: 20, min: 45, kinds: ["fuel", "meal"], note: "Lunch and fill up. Don't skip fuel: stations thin out after here.", ret: "Lunch and fill up. Don't skip fuel." },
       { name: "Clayton, NM (US-87)", mile: 670, tz: "MT", q: 8, min: 15, kinds: ["fuel?"], note: "Remote stretch. Fuel here if you're below half a tank. Colorado and New Mexico are on Mountain Time (1 hr behind Texas).", ret: "Fuel here if below half a tank. Switching back to Central Time soon." },
       { name: "Trinidad, CO (I-25)", mile: 780, tz: "MT", q: 15, min: 25, kinds: ["fuel"], note: "Fuel up after Raton Pass. Check I-25 and Raton Pass conditions before continuing. Overnight here is the Plan B in bad weather.", ret: "Fuel up before Raton Pass. Check conditions first." },
-      { name: "Colorado Springs, CO", mile: 915, tz: "MT", q: 20, min: 50, kinds: ["fuel", "grocery"], note: "Fill up before Ute Pass. Groceries here (Costco, Whole Foods, Trader Joe's, Safeway) only work if you arrive before closing; on a full-day drive you may land after 8 pm, and many stores close 8:30–10 pm, so check hours. Safeway or Walmart usually stay open latest. Backup: do the big shop on Sat 12/20 on the license trip.", ret: "Last fuel stop in a big city. Fill up before heading out." },
+      { name: "Colorado Springs, CO", mile: 915, tz: "MT", q: 20, min: 50, kinds: ["fuel", "grocery"], note: "Fill up before Ute Pass. Groceries here (Costco, Whole Foods, Trader Joe's, Safeway) only work if you arrive before closing; on a full-day drive you may land after 8 pm, and many stores close 8:30–10 pm, so check hours. Safeway or Walmart usually stay open latest. Backup: do the big shop on Sun 12/20 on the license trip.", ret: "Last fuel stop in a big city. Fill up before heading out." },
       { name: "Florissant, CO (Airbnb)", mile: 955, tz: "MT", min: 0, kinds: [], note: "Ute Pass on US-24 for the last stretch. Take it slowly if it's dark or icy.", ret: "Check-out, then start the drive." }
     ]
   },
 
   days: [
     {
-      id: "d19", short: "Fri 12/19", name: "Arrival", date: "2026-12-19", icon: "bi-car-front",
+      id: "d19", short: "Sat 12/19", name: "Arrival", date: "2026-12-19", icon: "bi-car-front",
       blurb: "Drive in, stock the kitchen, and settle in. Nothing scheduled after check-in.",
       items: [
         { time: "~4:30–5:00 am CT", title: "Leave Round Rock", note: "About 950 miles, roughly 14.5+ hours of driving before stops (confirm in Maps). See the Road Trip tab for the stop-by-stop plan. Likely route: Amarillo, then Raton NM / Trinidad CO, I-25 north to Colorado Springs, then US-24 west to Florissant. Colorado is one hour behind Texas, which helps." },
@@ -44,19 +44,19 @@ window.TRIP = {
       ]
     },
     {
-      id: "d20", short: "Sat 12/20", name: "License + Scenic Hike", date: "2026-12-20", icon: "bi-file-earmark-heart",
+      id: "d20", short: "Sun 12/20", name: "License + Scenic Hike", date: "2026-12-20", icon: "bi-file-earmark-heart",
       blurb: "Pick up the marriage license in Colorado Springs, then head back for a hike and the cozy part.",
       items: [
         { time: "Morning", title: "Early breakfast + head out", note: "Leave Florissant around 7:30–8:00 am (about an hour to Colorado Springs, via US-24 over Ute Pass; check road conditions first). Bring both photo IDs.", link: "https://www.cotrip.org" },
-        { time: "8:00 am – 1:00 pm", title: "Pick up the marriage license: El Paso County Clerk & Recorder, North – Union Town Center branch", note: "Aim to arrive early in the window so there's slack. Bring both IDs and any required info or payment, and confirm beforehand whether both of you must be present, whether it's walk-in or appointment, and what forms of payment they take. Keep the license safe and bring it on 12/21 for the officiant and photographer.", place: "clerk" },
+        { time: "8:00 am – 1:00 pm", title: "Pick up the marriage license: El Paso County Clerk & Recorder, North – Union Town Center branch", note: "HEADS UP: 12/20 is a Sunday, and county clerk offices are usually closed on weekends, so confirm this branch is actually open that day. The license has to be issued BEFORE the ceremony, so if it is closed, the safest plan is picking it up Monday 12/21 morning and holding the ceremony that afternoon. Aim to arrive early in the window so there's slack. Bring both IDs and any required info or payment, and confirm beforehand whether both of you must be present, whether it's walk-in or appointment, and what forms of payment they take. Keep the license safe and bring it on 12/21 for the officiant and photographer.", place: "clerk" },
         { time: "After the clerk", title: "Trader Joe's for flowers (and snacks)", note: "Pick up the bouquet and any extra flowers for tomorrow here; pick the Trader Joe's closest to the clerk's office (confirm the address and hours). Selection varies and they don't do custom orders, so go early and have a backup (a grocery-store floral counter or a local florist). Ask for fresh stock, keep the stems in water, and keep them out of the cold car trunk. Trim and rest them in water at the Airbnb tonight.", place: "tj" },
         { time: "Midday", title: "Lunch + top-up groceries in Colorado Springs", note: "You're already in the city, so grab lunch and any groceries you forgot (Whole Foods, Trader Joe's, Safeway, Costco)." },
-        { time: "Afternoon", title: "Scenic hike: Mueller State Park (Outlook Ridge)", note: "On the way back (~25 min from Florissant). Ridge views toward Pikes Peak and the Sangre de Cristos. Sunset is around 4:40 pm, so start by ~1:30–2:00 pm and keep it short. Pack microspikes, water, and a thermos. A Colorado State Parks pass is needed. If the license errand runs long or the weather is bad, move the hike to Mon 12/22 or do an easy loop at Florissant Fossil Beds instead.", place: "mueller" },
+        { time: "Afternoon", title: "Scenic hike: Mueller State Park (Outlook Ridge)", note: "On the way back (~25 min from Florissant). Ridge views toward Pikes Peak and the Sangre de Cristos. Sunset is around 4:40 pm, so start by ~1:30–2:00 pm and keep it short. Pack microspikes, water, and a thermos. A Colorado State Parks pass is needed. If the license errand runs long or the weather is bad, move the hike to Tue 12/22 or do an easy loop at Florissant Fossil Beds instead.", place: "mueller" },
         { time: "Evening", title: "Hot tub + movie, then cook dinner", note: "See the Cozy tab for the menu plan. Early night before the big day. Lay out outfits and rings." }
       ]
     },
     {
-      id: "d21", short: "Sun 12/21", name: "Elopement Day", date: "2026-12-21", icon: "bi-heart-fill", highlight: true,
+      id: "d21", short: "Mon 12/21", name: "Elopement Day", date: "2026-12-21", icon: "bi-heart-fill", highlight: true,
       blurb: "The winter solstice, with a photographer. Details below are placeholders to fill in.",
       items: [
         { time: "Morning", title: "Getting ready", note: "Hair, outfits, rings, flowers. Slow and unhurried. Warm the car beforehand." },
@@ -67,7 +67,7 @@ window.TRIP = {
       ]
     },
     {
-      id: "d22", short: "Mon 12/22", name: "Scenic Adventure", date: "2026-12-22", icon: "bi-compass",
+      id: "d22", short: "Tue 12/22", name: "Scenic Adventure", date: "2026-12-22", icon: "bi-compass",
       blurb: "One scenic outing, then home for the last full cozy evening.",
       items: [
         { time: "Option A", title: "Garden of the Gods + Manitou Springs", note: "Snow on red rock, free entry, short paved loops, then shops and mineral springs. About 1 hr 15 min from Florissant. Easiest and most reliably open.", place: "gotg" },
@@ -78,7 +78,7 @@ window.TRIP = {
       ]
     },
     {
-      id: "d23", short: "Tue 12/23", name: "Departure", date: "2026-12-23", icon: "bi-box-arrow-right",
+      id: "d23", short: "Wed 12/23", name: "Departure", date: "2026-12-23", icon: "bi-box-arrow-right",
       blurb: "One last slow morning before the drive home.",
       items: [
         { time: "Morning", title: "Breakfast + pack up", note: "Strip beds if required, empty the fridge, check every drawer and the hot tub cover." },
@@ -104,15 +104,15 @@ window.TRIP = {
   },
 
   ideas: [
-    { cat: "Do", name: "Mueller State Park hike", where: "mueller", detail: "The Sat 12/20 scenic hike. Ridge views, elk, quiet trails. Bring traction." },
+    { cat: "Do", name: "Mueller State Park hike", where: "mueller", detail: "The Sun 12/20 scenic hike. Ridge views, elk, quiet trails. Bring traction." },
     { cat: "Do", name: "Garden of the Gods", where: "gotg", detail: "Snow on red rock, free entry, short paved loops." },
     { cat: "Do", name: "Royal Gorge Bridge", where: "gorge", detail: "Dramatic scenic adventure if the weather is good. Check winter hours." },
     { cat: "Do", name: "Wilkerson Pass overlook", where: "wilkerson", detail: "Easy, free, wide-open views, right down the road." },
     { cat: "Do", name: "Florissant Fossil Beds", where: "fossil", detail: "Flat and quiet. A backup walk if the hike gets canceled." },
     { cat: "Do", name: "Cripple Creek", where: "cripple", detail: "Old gold-rush streets and views." },
-    { cat: "Do", name: "Trader Joe's flowers + snacks", where: "tj", detail: "Sat 12/20 after the license pickup. Bouquet for the ceremony, plus easy cozy-night snacks." },
+    { cat: "Do", name: "Trader Joe's flowers + snacks", where: "tj", detail: "Sun 12/20 after the license pickup. Bouquet for the ceremony, plus easy cozy-night snacks." },
     { cat: "Eat", name: "Stock-up grocery run", where: "grocery", detail: "Safeway / Walmart in Woodland Park on arrival day. Plan every meal first." },
-    { cat: "Eat", name: "Manitou Springs dinner", where: "manitou", detail: "Optional night out on Mon 12/22 if you don't feel like cooking." },
+    { cat: "Eat", name: "Manitou Springs dinner", where: "manitou", detail: "Optional night out on Tue 12/22 if you don't feel like cooking." },
     { cat: "Eat", name: "Elopement dinner", where: "home", detail: "Decide: reservation, caterer, private chef, or cook at the cabin." },
     { cat: "Stay", name: "Hot tub nights", where: "home", detail: "Every evening: soak, snow falling, stars out." },
     { cat: "Stay", name: "Movie marathon", where: "home", detail: "Blankets, fire, and the watchlist on the Cozy tab." }
@@ -123,8 +123,8 @@ window.TRIP = {
     { id: "gas", name: "Gas + tolls", amount: 0, paid: false, note: "Round Rock ⇄ Florissant, ~1,900 mi round trip" },
     { id: "photo", name: "Photographer", amount: 0, paid: false, note: "" },
     { id: "officiant", name: "Officiant", amount: 0, paid: false, note: "" },
-    { id: "license", name: "Marriage license (El Paso County)", amount: 0, paid: false, note: "Pick up Sat 12/20, 8 am–1 pm. Confirm fee, accepted payment, and requirements with the clerk." },
-    { id: "flowers", name: "Flowers / bouquet", amount: 0, paid: false, note: "Trader Joe's, Colorado Springs, Sat 12/20" },
+    { id: "license", name: "Marriage license (El Paso County)", amount: 0, paid: false, note: "Pick up Sun 12/20, 8 am–1 pm. Confirm fee, accepted payment, and requirements with the clerk." },
+    { id: "flowers", name: "Flowers / bouquet", amount: 0, paid: false, note: "Trader Joe's, Colorado Springs, Sun 12/20" },
     { id: "dinner", name: "Celebration dinner", amount: 0, paid: false, note: "" },
     { id: "groceries", name: "Groceries + drinks", amount: 0, paid: false, note: "Woodland Park run" },
     { id: "activities", name: "Activities / park fees", amount: 0, paid: false, note: "State park pass, Royal Gorge, etc." }
@@ -147,10 +147,10 @@ window.TRIP = {
 
   cozy: {
     meals: [
-      { id: "m19", day: "Fri 12/19", note: "Easy arrival dinner (pasta, pizza kit, soup)" },
-      { id: "m20", day: "Sat 12/20", note: "Big cooking night: something slow and comforting" },
-      { id: "m21", day: "Sun 12/21", note: "Celebration dinner" },
-      { id: "m22", day: "Mon 12/22", note: "Last cozy dinner / use up leftovers" },
+      { id: "m19", day: "Sat 12/19", note: "Easy arrival dinner (pasta, pizza kit, soup)" },
+      { id: "m20", day: "Sun 12/20", note: "Big cooking night: something slow and comforting" },
+      { id: "m21", day: "Mon 12/21", note: "Celebration dinner" },
+      { id: "m22", day: "Tue 12/22", note: "Last cozy dinner / use up leftovers" },
       { id: "mb", day: "Breakfasts", note: "Pancakes, eggs, coffee, lots of cocoa" }
     ],
     movies: ["Home Alone", "Love Actually", "The Holiday", "Elf", "Little Women"]

@@ -1,5 +1,10 @@
 (function () {
   var T = window.TRIP;
+  // Derive weekday labels from the dates so they can never drift out of sync.
+  T.days.forEach(function (d) {
+    var dt = new Date(d.date + "T12:00:00");
+    d.short = dt.toLocaleDateString("en-US", { weekday: "short" }) + " " + (dt.getMonth() + 1) + "/" + dt.getDate();
+  });
   var STORE = "colorado2026:v1";
   var state = load();
   var mapInst = null;
@@ -85,7 +90,7 @@
       "<h2>Welcome</h2><p class=\"lede\">Five slow, cozy days in the mountains, with one very important one in the middle: hot tub, movies, good food, and a couple of scenic outings.</p>" +
       '<div class="grid" style="margin-bottom:22px">' +
         '<div class="card stat"><i class="bi bi-geo-alt"></i><div><b>' + esc(T.base) + '</b><span>' + esc(T.elevation) + ' · near Pikes Peak</span></div></div>' +
-        '<div class="card stat"><i class="bi bi-heart"></i><div><b>Sun, Dec 21</b><span>Elopement day (winter solstice)</span></div></div>' +
+        '<div class="card stat"><i class="bi bi-heart"></i><div><b>Mon, Dec 21</b><span>Elopement day (winter solstice)</span></div></div>' +
         '<div class="card stat"><i class="bi bi-thermometer-snow"></i><div><b>Plan for 10–35°F</b><span>Dress in layers; nights drop below 10°</span></div></div>' +
       "</div>" +
       '<h3>Where we\'re staying</h3><div class="card stat"><i class="bi bi-house-heart"></i><div><b>' + esc(T.lodging.address) + '</b><span>Check-in ' + esc(T.lodging.checkin.toLowerCase()) + ' · driving from ' + esc(T.lodging.from) + ' · <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(T.lodging.from) + '&destination=' + encodeURIComponent(T.lodging.address) + '">Directions</a></span></div></div>' +
@@ -247,7 +252,7 @@
     var legs = stops.length - 1;
     var dark = out && last.arrive >= 16 * 60 + 45;
     el.innerHTML = '<h2>Road Trip</h2><p class="lede">' + esc(out ? T.road.from + " → " + T.road.to : T.road.to + " → " + T.road.from) + ". A driver switch about every 2 hours, with fuel stops marked. Distances and times are estimates, so confirm the route in Maps.</p>" +
-      '<div class="filters"><button class="btn sm' + (out ? " on" : "") + '" data-dir="out">Outbound · Fri 12/19</button><button class="btn sm' + (!out ? " on" : "") + '" data-dir="ret">Return · Tue 12/23</button></div>' +
+      '<div class="filters"><button class="btn sm' + (out ? " on" : "") + '" data-dir="out">Outbound · Sat 12/19</button><button class="btn sm' + (!out ? " on" : "") + '" data-dir="ret">Return · Wed 12/23</button></div>' +
       '<div class="filters"><button class="btn sm' + (!quick ? " on" : "") + '" data-mode="relaxed">Relaxed stops</button><button class="btn sm' + (quick ? " on" : "") + '" data-mode="quick">Quick stops (fuel + switch only)</button></div>' +
       '<div class="card"><div class="grid" style="gap:10px">' +
         '<label>Depart (' + startTz + ')<input type="time" id="rd-time" value="' + (out ? R.out : R.ret) + '"></label>' +
@@ -264,7 +269,7 @@
       '<div class="card"><h3>Fuel plan</h3><ul style="margin:0;padding-left:18px;color:var(--muted)"><li>Start every day with a full tank.</li><li>Fill up at every ⛽ stop. Never let it drop below ¼ tank between Amarillo and Trinidad (long, sparse stretch).</li><li>Check the Volvo\'s range display, and keep a buffer in winter. Heat and cold both cut range.</li><li>Fill up in Colorado Springs before Ute Pass (outbound) or before leaving the mountains (return).</li></ul></div>' +
       '<div class="card"><h3>If a 5 pm arrival matters</h3><ul style="margin:0;padding-left:18px;color:var(--muted)">' +
         '<li><b>One long day:</b> use Quick stops and about 70 mph average, and leave around 2:30–3:00 am Central. It works on paper but leaves no slack for weather, and 70 mph is optimistic with winter conditions over Raton Pass.</li>' +
-        '<li><b>Split the drive:</b> overnight in Amarillo (about 520 mi, roughly 8 hours). Leave there around 8 am Central the next morning and you would reach Florissant mid-afternoon Mountain. Needs a hotel night, and the Airbnb check-in is still Fri 12/19.</li>' +
+        '<li><b>Split the drive:</b> overnight in Amarillo (about 520 mi, roughly 8 hours). Leave there around 8 am Central the next morning and you would reach Florissant mid-afternoon Mountain. Needs a hotel night, and the Airbnb check-in is still Sat 12/19.</li>' +
         '<li><b>Leave at 5 am and arrive late (~10 pm):</b> the least stressful drive, with check-in after 11 am and the last stretch in the dark.</li></ul></div>' +
       '<div class="card"><h3>Plan B: bad weather</h3><p class="muted" style="margin:0">If Raton Pass or I-25 is closed or icy, overnight in Trinidad, CO (or Raton, NM) and finish in the morning. Check cotrip.org and nmroads.com at each fuel stop. The Airbnb allows check-in after 11:00 am, so a late arrival is fine; tell the host.</p></div>';
     el.querySelectorAll("[data-dir]").forEach(function (b) { b.addEventListener("click", function () { state.road.dir = b.dataset.dir; save(); renderRoad(); }); });
