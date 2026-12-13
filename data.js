@@ -108,7 +108,7 @@ window.TRIP = {
     gotg:     { name: "Garden of the Gods", lat: 38.8783, lng: -104.8697, type: "activity", note: "Free park; snow on red rock is a postcard." },
     gorge:    { name: "Royal Gorge Bridge & Park", lat: 38.4616, lng: -105.3253, type: "activity", note: "Suspension bridge over the Arkansas River. Confirm winter hours." },
     clerk:    { name: "El Paso County Clerk & Recorder: North (Union Town Center)", lat: null, lng: null, q: "El Paso County Clerk and Recorder Union Town Center Colorado Springs", type: "activity", note: "Marriage license pickup, Sat 12/19, 8 am–1 pm (North Office). Online application must be done first. $30." },
-    tj:       { name: "Trader Joe's (Colorado Springs)", lat: null, lng: null, q: "Trader Joe's Colorado Springs CO", type: "town", note: "Flowers for the ceremony, 12/20. Confirm which location and hours.", },
+    tj:       { name: "Trader Joe's (Colorado Springs)", lat: null, lng: null, q: "Trader Joe's Colorado Springs CO", type: "town", note: "Flowers for the ceremony, Sat 12/19. Confirm which location and hours.", },
     cripple:  { name: "Cripple Creek", lat: 38.7466, lng: -105.1783, type: "town", note: "Historic mining town with wide mountain views." },
     ceremony: { name: "Ceremony location (TBD)", lat: null, lng: null, type: "base", note: "Add coordinates once decided." }
   },
