@@ -61,6 +61,7 @@ window.TRIP = {
         { time: "Morning", title: "Slow breakfast", note: "Coffee by the window, and check the forecast and trail conditions." },
         { time: "Late morning", title: "Scenic hike: Mueller State Park (Outlook Ridge)", note: "Closest great winter hike (~25 min). Ridge views toward Pikes Peak and the Sangre de Cristos. Pack microspikes, water, and a thermos. A Colorado State Parks pass is needed. Sunset is around 4:40 pm, so be off the trail by mid-afternoon. Backup: an easy loop at Florissant Fossil Beds.", place: "mueller" },
         { time: "Afternoon", title: "Hot tub + movie", note: "Soak, then blankets and the first movie of the trip." },
+        { time: "~2:30 – 3:00 pm", title: "Scout the ceremony spot", note: "Walk around the Airbnb at the same time as tomorrow's ceremony (2:45 pm) and see where the light and the views are best. Check footing and snow, wind, and a warm backup spot (porch or a window). Text Callie photos so she can plan.", place: "ceremony" },
         { time: "Evening", title: "Cook a real dinner", note: "See the Cozy tab for the menu plan. Early night before the big day. Lay out outfits and rings, and put the flowers in fresh water." }
       ]
     },
@@ -69,10 +70,10 @@ window.TRIP = {
       blurb: "The winter solstice, with a photographer. This is the rough timeline, so adjust times as plans firm up.",
       items: [
         { time: "Morning", title: "Slow morning", note: "Breakfast, coffee, steam outfits, and set up the space for photos (clear counters, open curtains, flowers in water). Keep the license, rings, and vows together in one spot." },
-        { time: "1:30 pm", title: "Arrive at Airbnb", note: "Confirm who is arriving (photographer) and give them the address, door code, and parking/driveway notes. Make sure the walkway and steps are shoveled or salted.", place: "home" },
+        { time: "1:30 pm", title: "Callie (photographer) arrives at the Airbnb", note: "Send Callie the address (52 Matagutsy Court), parking and driveway notes, and your phone number a day ahead. Make sure the walkway and steps are shoveled or salted.", place: "home" },
         { time: "1:45 pm", title: "Detail photos", note: "Rings, flowers, invitations or vows, outfits, shoes, and the cozy details of the cabin." },
         { time: "2:15 pm", title: "Getting ready", note: "Final touches. Keep a warm layer and boots by the door." },
-        { time: "2:45 pm", title: "Ceremony", note: "Location: TBD (indoors by the window, on the porch, or outside in the snow). Sign the license right after, with the county, location, date, and officiant details filled in; photograph it before it goes in the mail.", place: "ceremony" },
+        { time: "2:45 pm", title: "Ceremony", note: "Somewhere on or near the Airbnb: pick a spot with good light and a view (a clearing, the porch, or by a window). Sign the license right after, with the county, location, date, and officiant details filled in; photograph it before it goes in the mail.", place: "ceremony" },
         { time: "3:00 pm", title: "Couples photos", note: "Golden hour is roughly 3:45–4:40 pm. Have a thermos, a coat to throw over outfits, and plan the outdoor shots first while there is light." },
         { time: "4:42 pm", title: "Sunset", note: "Solar sunset is about 4:42 pm. Mountains to the west may end direct light sooner, so shoot the sunset frames a little early. Civil twilight lasts until about 5:12 pm." },
         { time: "After", title: "Coffee together indoors", note: "Warm up, change into cozy clothes, and take a quiet moment." },
@@ -115,7 +116,7 @@ window.TRIP = {
     clerk:    { name: "El Paso County Clerk & Recorder: North (Union Town Center)", lat: null, lng: null, q: "El Paso County Clerk and Recorder Union Town Center Colorado Springs", type: "activity", note: "Marriage license pickup, Sat 12/19, 8 am–1 pm (North Office). Online application must be done first. $30." },
     tj:       { name: "Trader Joe's (Colorado Springs)", lat: null, lng: null, q: "Trader Joe's Colorado Springs CO", type: "town", note: "Flowers for the ceremony, Sat 12/19. Confirm which location and hours.", },
     cripple:  { name: "Cripple Creek", lat: 38.7466, lng: -105.1783, type: "town", note: "Historic mining town with wide mountain views." },
-    ceremony: { name: "Ceremony location (TBD)", lat: null, lng: null, type: "base", note: "Add coordinates once decided." }
+    ceremony: { name: "Ceremony: at or near the Airbnb (spot TBD)", lat: null, lng: null, q: "52 Matagutsy Court, Florissant, CO", type: "base", note: "Exact spot to be decided; scout it on 12/20 around 2:45 pm to see the light." }
   },
 
   ideas: [
@@ -136,7 +137,7 @@ window.TRIP = {
   budget: [
     { id: "lodging", name: "Lodging", amount: 0, paid: false, note: "5 nights" },
     { id: "gas", name: "Gas + tolls", amount: 0, paid: false, note: "2022 Volvo XC60 B5 Inscription · Round Rock ⇄ Florissant, ~1,900 mi round trip" },
-    { id: "photo", name: "Photographer", amount: 0, paid: false, note: "" },
+    { id: "photo", name: "Photographer (Callie)", amount: 0, paid: false, note: "Callie, 12/21 from 1:30 pm" },
     { id: "officiant", name: "Officiant", amount: 0, paid: false, note: "" },
     { id: "license", name: "Marriage license (El Paso County)", amount: 30, paid: false, note: "Pick up Sat 12/19, 8 am–1 pm (confirm Saturday hours). Confirm fee, accepted payment, and requirements with the clerk." },
     { id: "flowers", name: "Flowers / bouquet", amount: 0, paid: false, note: "Trader Joe's, Colorado Springs, Sat 12/19" },
