@@ -189,3 +189,8 @@ textarea { min-height: 70px; resize: vertical; }
 
 label { display: block; font-size: .78rem; color: var(--muted); }
 label input { margin-top: 4px; }
+
+.wx-now { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.wx-now i { font-size: 1.8rem; color: var(--alpine); }
+.wx-now b { display: block; } .wx-now small { color: var(--muted); }
+.wx-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; color: var(--muted); font-size: .8rem; }

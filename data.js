@@ -130,7 +130,7 @@ window.TRIP = {
 
   budget: [
     { id: "lodging", name: "Lodging", amount: 0, paid: false, note: "5 nights" },
-    { id: "gas", name: "Gas + tolls", amount: 0, paid: false, note: "Round Rock ⇄ Florissant, ~1,900 mi round trip" },
+    { id: "gas", name: "Gas + tolls", amount: 0, paid: false, note: "2022 Volvo XC60 B5 Inscription · Round Rock ⇄ Florissant, ~1,900 mi round trip" },
     { id: "photo", name: "Photographer", amount: 0, paid: false, note: "" },
     { id: "officiant", name: "Officiant", amount: 0, paid: false, note: "" },
     { id: "license", name: "Marriage license (El Paso County)", amount: 30, paid: false, note: "Pick up Sat 12/19, 8 am–1 pm (confirm Saturday hours). Confirm fee, accepted payment, and requirements with the clerk." },

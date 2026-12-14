@@ -119,24 +119,40 @@
   };
   function wxInfo(c) { return WX[c] || (c >= 71 && c <= 77 ? WX[73] : c >= 80 ? WX[80] : ["—", "bi-cloud"]); }
 
+  var wxLast = 0;
   function loadWeather() {
     var box = document.getElementById("wx");
+    if (!box) return;
     var a = T.start.slice(0, 10), b = T.end.slice(0, 10);
     var url = "https://api.open-meteo.com/v1/forecast?latitude=" + T.home.lat + "&longitude=" + T.home.lng +
-      "&daily=weathercode,temperature_2m_max,temperature_2m_min,snowfall_sum&temperature_unit=fahrenheit&timezone=America%2FDenver" +
-      "&start_date=" + a + "&end_date=" + b;
-    fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
-      var d = j.daily;
-      box.innerHTML = '<div class="wx">' + d.time.map(function (t, i) {
+      "&current_weather=true&daily=weathercode,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_probability_max" +
+      "&temperature_unit=fahrenheit&windspeed_unit=mph&timezone=America%2FDenver&start_date=" + a + "&end_date=" + b + "&_=" + Date.now();
+    fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+      wxLast = Date.now();
+      var d = j.daily, c = j.current_weather, now = "";
+      if (c) {
+        var cw = wxInfo(c.weathercode);
+        now = '<div class="wx-now"><i class="bi ' + cw[1] + '"></i><div><b>Now in Florissant: ' + Math.round(c.temperature) + "°F, " + cw[0] + "</b><small>Wind " + Math.round(c.windspeed) + " mph</small></div></div>";
+      }
+      box.innerHTML = now + '<div class="wx">' + d.time.map(function (t, i) {
         var w = wxInfo(d.weathercode[i]), dt = new Date(t + "T12:00:00");
         var snow = d.snowfall_sum[i] > 0 ? "<small>" + (d.snowfall_sum[i] / 2.54).toFixed(1) + '" snow</small>' : "";
+        var pp = d.precipitation_probability_max && d.precipitation_probability_max[i] != null ? "<small>" + d.precipitation_probability_max[i] + "% precip</small>" : "";
         return '<div class="wx-day"><small>' + dt.toLocaleDateString("en-US", { weekday: "short", month: "numeric", day: "numeric" }) +
-          '</small><i class="bi ' + w[1] + '"></i><b>' + Math.round(d.temperature_2m_max[i]) + "° / " + Math.round(d.temperature_2m_min[i]) + "°</b><small>" + w[0] + "</small>" + snow + "</div>";
-      }).join("") + "</div>";
+          '</small><i class="bi ' + w[1] + '"></i><b>' + Math.round(d.temperature_2m_max[i]) + "° / " + Math.round(d.temperature_2m_min[i]) + "°</b><small>" + w[0] + "</small>" + snow + pp + "</div>";
+      }).join("") + '</div><div class="wx-meta"><span>Updated ' + new Date(wxLast).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) +
+        ' · refreshes automatically</span><button class="btn sm" id="wx-refresh"><i class="bi bi-arrow-clockwise"></i> Refresh</button></div>';
+      var rb = document.getElementById("wx-refresh");
+      if (rb) rb.addEventListener("click", function () { rb.disabled = true; loadWeather(); });
     }).catch(function () {
-      box.innerHTML = '<p class="muted" style="margin:0">Forecast appears about 16 days before the trip (around Dec 3). Check back then.</p>';
+      if (!wxLast) box.innerHTML = '<p class="muted" style="margin:0">Forecast appears about 16 days before the trip (around Dec 3), or when you are online. <button class="btn sm" id="wx-refresh">Try again</button></p>';
+      var rb = document.getElementById("wx-refresh");
+      if (rb) rb.addEventListener("click", function () { loadWeather(); });
     });
   }
+  setInterval(loadWeather, 15 * 60 * 1000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - wxLast > 2 * 60 * 1000) loadWeather(); });
+  window.addEventListener("online", loadWeather);
 
   /* ---------- Itinerary ---------- */
   function renderItinerary() {
@@ -354,8 +370,20 @@
   function budgetItems() {
     if (!state.budget) {
       state.budget = T.budget.map(function (b) { return { id: b.id, name: b.name, amount: b.amount, paid: b.paid, note: b.note }; });
+      state.budgetSeen = T.budget.map(function (b) { return b.id; });
       save();
+      return state.budget;
     }
+    // Keep saved amounts and paid checkboxes, but pick up edits made to names/notes in data.js,
+    // and add any new default items that were introduced after this device first saved its list.
+    var seen = state.budgetSeen || state.budget.map(function (b) { return b.id; });
+    T.budget.forEach(function (b) {
+      var mine = state.budget.filter(function (x) { return x.id === b.id; })[0];
+      if (mine) { mine.name = b.name; mine.note = b.note; if (!mine.amount && b.amount) mine.amount = b.amount; }
+      else if (seen.indexOf(b.id) === -1) { state.budget.push({ id: b.id, name: b.name, amount: b.amount, paid: b.paid, note: b.note }); }
+      if (seen.indexOf(b.id) === -1) seen.push(b.id);
+    });
+    state.budgetSeen = seen; save();
     return state.budget;
   }
   function renderBudget() {
