@@ -49,7 +49,7 @@ window.TRIP = {
         { time: "Est. ~11:30 am – 12:30 pm MT", title: "Arrive in Colorado Springs", note: "An estimate; the Road Trip tab recalculates if you change the start time or speed. Plan to reach the clerk by noon at the latest." },
         { time: "8:00 am – 1:00 pm (Saturdays)", title: "Pick up the marriage license: El Paso County Clerk & Recorder, North Office (Union Town Center)", note: "Confirmed on the clerk's website: the North Office issues licenses on Saturdays 8:00 am – 1:00 pm. No appointment needed, but you must have completed the online marriage application beforehand (see Fri 12/18). Fee is $30, cash or debit/credit card only. Limit your party to four. The license is valid on issue and must be used in Colorado within 35 days. Keep it safe and bring it on 12/21. Fallback: the main office is open Mon–Fri 8:00 am – 4:30 pm (until 4:00 pm Fridays), so Mon 12/21 morning works too.", place: "clerk", link: "https://clerk.elpasoco.com/marriage-licenses/", linkLabel: "Clerk's marriage page" },
         { time: "After the clerk", title: "Trader Joe's for flowers (and snacks)", note: "Pick up the bouquet and any extra flowers for the ceremony; choose the Trader Joe's closest to the clerk's office (confirm the address and hours). Selection varies and they don't do custom orders, so have a backup (a grocery-store floral counter or a local florist). Keep stems in water and out of the cold trunk, and trim and rest them in fresh water at the Airbnb.", place: "tj" },
-        { time: "Midday", title: "Fuel + groceries", note: "Fill up before Ute Pass. Shop in Colorado Springs (Whole Foods, Safeway, Costco) or in Woodland Park (Safeway, Walmart), which is closest to Florissant (~20 min). Confirm hours.", place: "grocery" },
+        { time: "Midday", title: "Fuel + groceries", note: "Fill up before Ute Pass. Shop in Colorado Springs (Whole Foods, Safeway, Costco) or in Woodland Park (Safeway, Walmart), which is closest to Florissant (~20 min). Confirm hours. Use the Shopping tab for the list.", place: "grocery" },
         { time: "~2:00 – 3:00 pm", title: "Check in at the Airbnb", note: "Check-in is after 11 am. Unpack groceries, confirm the door code and hot tub and heat instructions, and message the host.", place: "home" },
         { time: "Evening", title: "Nap, hot tub, easy dinner", note: "You'll be wiped out. Keep dinner simple, hydrate (8,200 ft), and sleep early." }
       ]
@@ -154,6 +154,62 @@ window.TRIP = {
     { id: "dinner", title: "Celebration dinner", note: "" },
     { id: "casual", title: "Cabin days", note: "Knit sweaters, flannels, slippers." }
   ],
+
+  shopping: {
+    stores: ["Before we leave", "Trader Joe's", "Grocery store"],
+    cats: ["Flowers + ceremony", "Drive snacks", "Breakfast", "Dinners", "Snacks + cozy", "Drinks", "Kitchen + house basics"],
+    items: [
+      { id: "s1", cat: "Flowers + ceremony", store: "Trader Joe's", name: "Main bouquet" },
+      { id: "s2", cat: "Flowers + ceremony", store: "Trader Joe's", name: "Extra flowers + greenery (for the table / photos)" },
+      { id: "s3", cat: "Flowers + ceremony", store: "Trader Joe's", name: "Boutonniere(s) or small flowers" },
+      { id: "s4", cat: "Flowers + ceremony", store: "Trader Joe's", name: "Champagne or sparkling wine for the toast" },
+      { id: "s5", cat: "Flowers + ceremony", store: "Grocery store", name: "Small cake or dessert for 12/21" },
+      { id: "s6", cat: "Flowers + ceremony", store: "Grocery store", name: "Candles + lighter" },
+      { id: "s7", cat: "Flowers + ceremony", store: "Before we leave", name: "Vase or jar for the flowers (check the Airbnb has one)" },
+
+      { id: "s10", cat: "Drive snacks", store: "Before we leave", name: "Cooler + ice packs" },
+      { id: "s11", cat: "Drive snacks", store: "Before we leave", name: "Water bottles" },
+      { id: "s12", cat: "Drive snacks", store: "Before we leave", name: "Caffeine (energy drinks, cold brew, coffee thermos)" },
+      { id: "s13", cat: "Drive snacks", store: "Before we leave", name: "Nuts, jerky, fruit, granola bars" },
+      { id: "s14", cat: "Drive snacks", store: "Before we leave", name: "Sandwiches / wraps for the road" },
+      { id: "s15", cat: "Drive snacks", store: "Before we leave", name: "Gum, mints, wipes, napkins" },
+
+      { id: "s20", cat: "Breakfast", store: "Grocery store", name: "Eggs" },
+      { id: "s21", cat: "Breakfast", store: "Grocery store", name: "Bacon or sausage" },
+      { id: "s22", cat: "Breakfast", store: "Grocery store", name: "Pancake mix + syrup" },
+      { id: "s23", cat: "Breakfast", store: "Grocery store", name: "Bread / bagels + butter" },
+      { id: "s24", cat: "Breakfast", store: "Grocery store", name: "Coffee + creamer" },
+      { id: "s25", cat: "Breakfast", store: "Grocery store", name: "Fruit (berries, bananas) + yogurt" },
+      { id: "s26", cat: "Breakfast", store: "Grocery store", name: "Orange juice" },
+
+      { id: "s30", cat: "Dinners", store: "Grocery store", name: "Sat 12/19: easy arrival dinner (pasta + sauce, or a pizza kit)" },
+      { id: "s31", cat: "Dinners", store: "Grocery store", name: "Sun 12/20: big cooking night ingredients (decide the menu on the Cozy tab)" },
+      { id: "s32", cat: "Dinners", store: "Grocery store", name: "Mon 12/21: celebration dinner (ingredients, or book a reservation)" },
+      { id: "s33", cat: "Dinners", store: "Grocery store", name: "Tue 12/22: last dinner / use up leftovers" },
+      { id: "s34", cat: "Dinners", store: "Grocery store", name: "Salad, veggies, bread for the week" },
+
+      { id: "s40", cat: "Snacks + cozy", store: "Trader Joe's", name: "Cheese + crackers" },
+      { id: "s41", cat: "Snacks + cozy", store: "Trader Joe's", name: "Chips + dip" },
+      { id: "s42", cat: "Snacks + cozy", store: "Grocery store", name: "Popcorn for movie nights" },
+      { id: "s43", cat: "Snacks + cozy", store: "Grocery store", name: "Chocolate + sweets" },
+      { id: "s44", cat: "Snacks + cozy", store: "Grocery store", name: "Hot cocoa mix + marshmallows" },
+      { id: "s45", cat: "Snacks + cozy", store: "Trader Joe's", name: "Frozen apps for easy nights" },
+
+      { id: "s50", cat: "Drinks", store: "Trader Joe's", name: "Wine" },
+      { id: "s51", cat: "Drinks", store: "Grocery store", name: "Beer / seltzers (cans, no glass near the hot tub)" },
+      { id: "s52", cat: "Drinks", store: "Grocery store", name: "Spirits + mixers" },
+      { id: "s53", cat: "Drinks", store: "Grocery store", name: "Sparkling water + soda" },
+      { id: "s54", cat: "Drinks", store: "Grocery store", name: "Tea" },
+      { id: "s55", cat: "Drinks", store: "Grocery store", name: "Ice" },
+
+      { id: "s60", cat: "Kitchen + house basics", store: "Grocery store", name: "Olive oil, salt, pepper, spices (if the Airbnb has none)" },
+      { id: "s61", cat: "Kitchen + house basics", store: "Grocery store", name: "Paper towels + trash bags" },
+      { id: "s62", cat: "Kitchen + house basics", store: "Grocery store", name: "Dish soap + sponge" },
+      { id: "s63", cat: "Kitchen + house basics", store: "Grocery store", name: "Foil + zip bags" },
+      { id: "s64", cat: "Kitchen + house basics", store: "Grocery store", name: "Firewood or fire starters (check the Airbnb first)" },
+      { id: "s65", cat: "Kitchen + house basics", store: "Grocery store", name: "Coffee filters (match the Airbnb's machine)" }
+    ]
+  },
 
   cozy: {
     meals: [

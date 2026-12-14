@@ -194,3 +194,9 @@ label input { margin-top: 4px; }
 .wx-now i { font-size: 1.8rem; color: var(--alpine); }
 .wx-now b { display: block; } .wx-now small { color: var(--muted); }
 .wx-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; color: var(--muted); font-size: .8rem; }
+
+.row.shop { grid-template-columns: 24px 1fr auto 30px; }
+.row.shop .pill { white-space: nowrap; }
+.shop-add { grid-template-columns: 1fr; }
+select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; width: 100%; }
+@media (min-width: 640px) { .shop-add { grid-template-columns: 1fr 190px 150px auto; } }

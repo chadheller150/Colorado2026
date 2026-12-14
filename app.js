@@ -32,6 +32,7 @@
     { id: "itinerary", label: "Itinerary" },
     { id: "road", label: "Road Trip" },
     { id: "cozy", label: "Cozy" },
+    { id: "shop", label: "Shopping" },
     { id: "places", label: "Map & Ideas" },
     { id: "looks", label: "Outfits & Packing" },
     { id: "budget", label: "Budget" }
@@ -329,6 +330,61 @@
     });
   }
 
+  /* ---------- Shopping list ---------- */
+  function shopItems() {
+    var S = T.shopping;
+    if (!state.shop) { state.shop = S.items.map(function (i) { return { id: i.id, name: i.name, cat: i.cat, store: i.store, done: false }; }); state.shopSeen = S.items.map(function (i) { return i.id; }); save(); return state.shop; }
+    var seen = state.shopSeen || state.shop.map(function (i) { return i.id; });
+    S.items.forEach(function (i) {
+      var mine = state.shop.filter(function (x) { return x.id === i.id; })[0];
+      if (mine) { mine.name = i.name; mine.cat = i.cat; mine.store = i.store; }
+      else if (seen.indexOf(i.id) === -1) state.shop.push({ id: i.id, name: i.name, cat: i.cat, store: i.store, done: false });
+      if (seen.indexOf(i.id) === -1) seen.push(i.id);
+    });
+    state.shopSeen = seen; save();
+    return state.shop;
+  }
+  function renderShop() {
+    var el = document.getElementById("p-shop"), S = T.shopping, items = shopItems();
+    var view = state.shopView || "cat", byStore = view === "store";
+    var groups = byStore ? S.stores : S.cats, key = byStore ? "store" : "cat";
+    var done = items.filter(function (i) { return i.done; }).length;
+    var cards = groups.map(function (g) {
+      var list = items.map(function (it, n) { return { it: it, n: n }; }).filter(function (x) { return x.it[key] === g; });
+      if (!list.length) return "";
+      var dn = list.filter(function (x) { return x.it.done; }).length;
+      var rows = list.map(function (x) {
+        var tag = byStore ? x.it.cat : x.it.store;
+        return '<div class="row shop' + (x.it.done ? " paid" : "") + '"><input type="checkbox" data-c="' + x.n + '"' + (x.it.done ? " checked" : "") + '><div class="nm">' + esc(x.it.name) + '</div><span class="pill' + (!byStore && x.it.store === "Trader Joe\'s" ? " ember" : "") + '">' + esc(tag) + '</span><button class="x" data-d="' + x.n + '" title="Remove"><i class="bi bi-x-lg"></i></button></div>';
+      }).join("");
+      return '<div class="card"><h3>' + esc(g) + ' <span class="muted" style="font-family:var(--sans);font-size:.85rem;font-weight:400">' + dn + " / " + list.length + "</span></h3>" + rows + "</div>";
+    }).join("");
+    var opt = function (arr, sel) { return arr.map(function (v) { return '<option' + (v === sel ? " selected" : "") + ">" + esc(v) + "</option>"; }).join(""); };
+    el.innerHTML = '<h2>Shopping</h2><p class="lede">Tap to check things off as you shop. Flowers are the Trader Joe\'s stop on Sat 12/19, and the big grocery run is on the way to the Airbnb.</p>' +
+      '<div class="progress"><div id="sh-bar" style="width:' + (items.length ? done / items.length * 100 : 0) + '%"></div></div>' +
+      '<div class="filters"><button class="btn sm' + (!byStore ? " on" : "") + '" data-v="cat">By category</button><button class="btn sm' + (byStore ? " on" : "") + '" data-v="store">By store</button>' +
+      '<span class="muted" style="margin-left:auto;align-self:center;font-size:.85rem">' + done + " / " + items.length + ' done</span></div>' +
+      cards +
+      '<div class="card"><h3>Add an item</h3><div class="add shop-add"><input type="text" id="sh-name" placeholder="Item"><select id="sh-cat">' + opt(S.cats, S.cats[0]) + '</select><select id="sh-store">' + opt(S.stores, "Grocery store") + '</select><button class="btn primary" id="sh-add">Add</button></div></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="sh-copy"><i class="bi bi-clipboard"></i> Copy what\'s left</button><button class="btn sm" id="sh-reset">Uncheck all</button></div><p class="muted" id="sh-msg" style="font-size:.85rem;margin-top:8px"></p>';
+    el.querySelectorAll("[data-c]").forEach(function (c) { c.addEventListener("change", function () { items[+c.dataset.c].done = c.checked; save(); renderShop(); }); });
+    el.querySelectorAll("[data-d]").forEach(function (c) { c.addEventListener("click", function () { items.splice(+c.dataset.d, 1); save(); renderShop(); }); });
+    el.querySelectorAll("[data-v]").forEach(function (c) { c.addEventListener("click", function () { state.shopView = c.dataset.v; save(); renderShop(); }); });
+    document.getElementById("sh-add").addEventListener("click", function () {
+      var nm = document.getElementById("sh-name").value.trim(); if (!nm) return;
+      items.push({ id: "c" + Date.now(), name: nm, cat: document.getElementById("sh-cat").value, store: document.getElementById("sh-store").value, done: false }); save(); renderShop();
+    });
+    document.getElementById("sh-reset").addEventListener("click", function () { items.forEach(function (i) { i.done = false; }); save(); renderShop(); });
+    document.getElementById("sh-copy").addEventListener("click", function () {
+      var out = S.stores.map(function (st) {
+        var l = items.filter(function (i) { return !i.done && i.store === st; }).map(function (i) { return "- " + i.name; });
+        return l.length ? st + "\n" + l.join("\n") : "";
+      }).filter(Boolean).join("\n\n");
+      var msg = document.getElementById("sh-msg");
+      (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(out) : Promise.reject()).then(function () { msg.textContent = "Copied. Paste it into Notes or a message."; }, function () { msg.textContent = "Couldn't copy automatically."; });
+    });
+  }
+
   /* ---------- Outfits & Packing ---------- */
   function renderLooks() {
     var el = document.getElementById("p-looks");
@@ -539,6 +595,6 @@
   if (window.__snowRefresh) window.__snowRefresh(true);
 
   /* ---------- Init ---------- */
-  renderOverview(); renderItinerary(); renderRoad(); renderCozy(); renderPlaces(); renderLooks(); renderBudget();
+  renderOverview(); renderItinerary(); renderRoad(); renderCozy(); renderShop(); renderPlaces(); renderLooks(); renderBudget();
   show(state.tab || "overview", true);
 })();
