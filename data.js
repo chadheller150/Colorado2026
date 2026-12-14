@@ -66,12 +66,17 @@ window.TRIP = {
     },
     {
       id: "d21", short: "Mon 12/21", name: "Elopement Day", date: "2026-12-21", icon: "bi-heart-fill", highlight: true,
-      blurb: "The winter solstice, with a photographer. Details below are placeholders to fill in.",
+      blurb: "The winter solstice, with a photographer. This is the rough timeline, so adjust times as plans firm up.",
       items: [
-        { time: "Morning", title: "Getting ready", note: "Hair, outfits, rings, flowers. Slow and unhurried. Warm the car beforehand." },
-        { time: "TBD", title: "Photographer arrives", note: "Add name, phone number, arrival time and shot list here. Ask about winter light and where they like to shoot." },
-        { time: "TBD", title: "Ceremony + photos", note: "Location: TBD. Sunset near Pikes Peak is roughly 4:40 pm on the solstice, so aim for the golden hour before. Bring a warm layer to wear over outfits, boots to walk in, and a thermos.", place: "ceremony" },
-        { time: "After", title: "Celebration dinner", note: "Reservation or an in-cabin feast. Confirm the license/legal steps if you haven't yet." },
+        { time: "Morning", title: "Slow morning", note: "Breakfast, coffee, steam outfits, and set up the space for photos (clear counters, open curtains, flowers in water). Keep the license, rings, and vows together in one spot." },
+        { time: "1:30 pm", title: "Arrive at Airbnb", note: "Confirm who is arriving (photographer) and give them the address, door code, and parking/driveway notes. Make sure the walkway and steps are shoveled or salted.", place: "home" },
+        { time: "1:45 pm", title: "Detail photos", note: "Rings, flowers, invitations or vows, outfits, shoes, and the cozy details of the cabin." },
+        { time: "2:15 pm", title: "Getting ready", note: "Final touches. Keep a warm layer and boots by the door." },
+        { time: "2:45 pm", title: "Ceremony", note: "Location: TBD (indoors by the window, on the porch, or outside in the snow). Sign the license right after, with the county, location, date, and officiant details filled in; photograph it before it goes in the mail.", place: "ceremony" },
+        { time: "3:00 pm", title: "Couples photos", note: "Golden hour is roughly 3:45–4:40 pm. Have a thermos, a coat to throw over outfits, and plan the outdoor shots first while there is light." },
+        { time: "4:42 pm", title: "Sunset", note: "Solar sunset is about 4:42 pm. Mountains to the west may end direct light sooner, so shoot the sunset frames a little early. Civil twilight lasts until about 5:12 pm." },
+        { time: "After", title: "Coffee together indoors", note: "Warm up, change into cozy clothes, and take a quiet moment." },
+        { time: "TBD", title: "Offsite in Florissant?", note: "Undecided: a nearby dinner or a drive to a spot in town. Decide by 12/20 and book if it needs a reservation. Otherwise: celebration dinner at the Airbnb." },
         { time: "Night", title: "Hot tub + stargazing", note: "Dark skies out here. Champagne in the tub under the stars." }
       ]
     },
