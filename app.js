@@ -121,6 +121,23 @@
   function wxInfo(c) { return WX[c] || (c >= 71 && c <= 77 ? WX[73] : c >= 80 ? WX[80] : ["—", "bi-cloud"]); }
 
   var wxLast = 0;
+  function drawWeather(box, j, t, stale) {
+    var d = j.daily, c = j.current_weather, now = "";
+    if (c) {
+      var cw = wxInfo(c.weathercode);
+      now = '<div class="wx-now"><i class="bi ' + cw[1] + '"></i><div><b>' + (stale ? "Last seen" : "Now") + " in Florissant: " + Math.round(c.temperature) + "°F, " + cw[0] + "</b><small>Wind " + Math.round(c.windspeed) + " mph</small></div></div>";
+    }
+    box.innerHTML = now + '<div class="wx">' + d.time.map(function (tm, i) {
+      var w = wxInfo(d.weathercode[i]), dt = new Date(tm + "T12:00:00");
+      var snow = d.snowfall_sum[i] > 0 ? "<small>" + (d.snowfall_sum[i] / 2.54).toFixed(1) + '" snow</small>' : "";
+      var pp = d.precipitation_probability_max && d.precipitation_probability_max[i] != null ? "<small>" + d.precipitation_probability_max[i] + "% precip</small>" : "";
+      return '<div class="wx-day"><small>' + dt.toLocaleDateString("en-US", { weekday: "short", month: "numeric", day: "numeric" }) +
+        '</small><i class="bi ' + w[1] + '"></i><b>' + Math.round(d.temperature_2m_max[i]) + "° / " + Math.round(d.temperature_2m_min[i]) + "°</b><small>" + w[0] + "</small>" + snow + pp + "</div>";
+    }).join("") + '</div><div class="wx-meta"><span>' + (stale ? "Offline: saved forecast from " : "Updated ") + new Date(t).toLocaleString("en-US", stale ? { weekday: "short", hour: "numeric", minute: "2-digit" } : { hour: "numeric", minute: "2-digit" }) +
+      (stale ? "" : " · refreshes automatically") + '</span><button class="btn sm" id="wx-refresh"><i class="bi bi-arrow-clockwise"></i> Refresh</button></div>';
+    var rb = document.getElementById("wx-refresh");
+    if (rb) rb.addEventListener("click", function () { rb.disabled = true; loadWeather(); });
+  }
   function loadWeather() {
     var box = document.getElementById("wx");
     if (!box) return;
@@ -130,22 +147,12 @@
       "&temperature_unit=fahrenheit&windspeed_unit=mph&timezone=America%2FDenver&start_date=" + a + "&end_date=" + b + "&_=" + Date.now();
     fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
       wxLast = Date.now();
-      var d = j.daily, c = j.current_weather, now = "";
-      if (c) {
-        var cw = wxInfo(c.weathercode);
-        now = '<div class="wx-now"><i class="bi ' + cw[1] + '"></i><div><b>Now in Florissant: ' + Math.round(c.temperature) + "°F, " + cw[0] + "</b><small>Wind " + Math.round(c.windspeed) + " mph</small></div></div>";
-      }
-      box.innerHTML = now + '<div class="wx">' + d.time.map(function (t, i) {
-        var w = wxInfo(d.weathercode[i]), dt = new Date(t + "T12:00:00");
-        var snow = d.snowfall_sum[i] > 0 ? "<small>" + (d.snowfall_sum[i] / 2.54).toFixed(1) + '" snow</small>' : "";
-        var pp = d.precipitation_probability_max && d.precipitation_probability_max[i] != null ? "<small>" + d.precipitation_probability_max[i] + "% precip</small>" : "";
-        return '<div class="wx-day"><small>' + dt.toLocaleDateString("en-US", { weekday: "short", month: "numeric", day: "numeric" }) +
-          '</small><i class="bi ' + w[1] + '"></i><b>' + Math.round(d.temperature_2m_max[i]) + "° / " + Math.round(d.temperature_2m_min[i]) + "°</b><small>" + w[0] + "</small>" + snow + pp + "</div>";
-      }).join("") + '</div><div class="wx-meta"><span>Updated ' + new Date(wxLast).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) +
-        ' · refreshes automatically</span><button class="btn sm" id="wx-refresh"><i class="bi bi-arrow-clockwise"></i> Refresh</button></div>';
-      var rb = document.getElementById("wx-refresh");
-      if (rb) rb.addEventListener("click", function () { rb.disabled = true; loadWeather(); });
+      try { localStorage.setItem("colorado2026:wx", JSON.stringify({ t: wxLast, j: j })); } catch (e) {}
+      drawWeather(box, j, wxLast, false);
     }).catch(function () {
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem("colorado2026:wx")); } catch (e) {}
+      if (saved && saved.j) { drawWeather(box, saved.j, saved.t, true); return; }
       if (!wxLast) box.innerHTML = '<p class="muted" style="margin:0">Forecast appears about 16 days before the trip (around Dec 3), or when you are online. <button class="btn sm" id="wx-refresh">Try again</button></p>';
       var rb = document.getElementById("wx-refresh");
       if (rb) rb.addEventListener("click", function () { loadWeather(); });
@@ -222,82 +229,70 @@
   }
 
   /* ---------- Road trip ---------- */
-  var TZ = { CT: 0, MT: -60 };
-  function fmtDur(m) { m = Math.round(m); var h = Math.floor(m / 60), r = m % 60; return h ? h + "h " + (r < 10 ? "0" : "") + r + "m" : r + "m"; }
-  function fmtClock(min, tz) {
-    var day = Math.floor(min / 1440), m = ((min % 1440) + 1440) % 1440, h = Math.floor(m / 60), mm = m % 60;
-    return (h % 12 || 12) + ":" + (mm < 10 ? "0" : "") + mm + " " + (h < 12 ? "am" : "pm") + " " + tz + (day > 0 ? " (+1 day)" : day < 0 ? " (day before)" : "");
-  }
   function renderRoad() {
-    var el = document.getElementById("p-road");
-    var R = state.road = Object.assign({ dir: "out", out: "22:00", ret: "05:00", speed: 67, mode: "quick", target: "15:00", d1: "Driver 1", d2: "Driver 2" }, state.road || {});
-    var out = R.dir === "out";
-    var stops = T.road.stops.slice(); if (!out) stops.reverse();
-    var startTz = stops[0].tz, hm = (out ? R.out : R.ret).split(":"), dep = (+hm[0]) * 60 + (+hm[1] || 0);
-    var speed = Math.max(40, Math.min(85, +R.speed || 65));
-    var quick = R.mode === "quick";
-    var dur = function (s) { if (!out && s.rmin != null) return s.rmin; return quick && s.q != null ? s.q : s.min; };
-    var tot = 0;
-    stops.forEach(function (s, k) { if (k > 0) tot += Math.round(Math.abs(s.mile - stops[k - 1].mile) / speed * 60); if (k > 0 && k < stops.length - 1) tot += dur(s); });
-    var endTz = stops[stops.length - 1].tz, tg = (R.target || "17:00").split(":");
-    var reqDep = (+tg[0]) * 60 + (+tg[1] || 0) - tot - (TZ[endTz] - TZ[startTz]);
-    var reqNorm = ((reqDep % 1440) + 1440) % 1440, reqVal = ("0" + Math.floor(reqNorm / 60)).slice(-2) + ":" + ("0" + (reqNorm % 60)).slice(-2);
-    var elapsed = 0, totalMiles = 0, driveMin = 0, fuel = 0, rows = "", legNo = 0, last;
-    stops.forEach(function (s, i) {
-      var leg = 0, legMin = 0;
-      if (i > 0) { leg = Math.abs(s.mile - stops[i - 1].mile); legMin = Math.round(leg / speed * 60); elapsed += legMin; totalMiles += leg; driveMin += legMin; }
-      var arrive = dep + elapsed + (TZ[s.tz] - TZ[startTz]);
-      var isFirst = i === 0, isLast = i === stops.length - 1;
-      var depart = arrive + (isFirst || isLast ? 0 : dur(s));
-      if (!isFirst && !isLast) elapsed += dur(s);
-      var badges = "";
-      if (s.kinds.indexOf("fuel") > -1) { badges += '<span class="pill ember"><i class="bi bi-fuel-pump"></i> Fuel</span> '; fuel++; }
+    var el = document.getElementById("p-road"), RT = window.RoadTrip;
+    var R = state.road = Object.assign({ dir: "out", out: "21:00", ret: "05:00", slack: 5, mode: "quick", target: "11:30", rtarget: "21:00", d1: "Driver 1", d2: "Driver 2" }, state.road || {});
+    var out = R.dir !== "ret";
+    var M = RT.compute(T, { dir: R.dir, out: R.out, ret: R.ret, slack: R.slack, mode: R.mode, target: out ? R.target : R.rtarget });
+    var first = M.rows[0], last = M.last;
+    var CLOSE = 13 * 60; // clerk closes 1:00 pm Mountain
+    var margin = M.clerk ? CLOSE - (((M.clerk.arrive % 1440) + 1440) % 1440) : null;
+    var rows = M.rows.map(function (r) {
+      var s = r.stop, badges = "";
+      if (s.kinds.indexOf("fuel") > -1) badges += '<span class="pill ember"><i class="bi bi-fuel-pump"></i> Fuel</span> ';
       if (s.kinds.indexOf("fuel?") > -1) badges += '<span class="pill ember"><i class="bi bi-fuel-pump"></i> Fuel if &lt; ½ tank</span> ';
       if (s.kinds.indexOf("meal") > -1) badges += '<span class="pill spruce"><i class="bi bi-cup-hot"></i> Meal</span> ';
       if (out && s.kinds.indexOf("license") > -1) badges += '<span class="pill ember"><i class="bi bi-file-earmark-heart"></i> License</span> ';
       if (out && s.kinds.indexOf("flowers") > -1) badges += '<span class="pill spruce"><i class="bi bi-flower1"></i> Flowers</span> ';
       if (s.kinds.indexOf("grocery") > -1) badges += '<span class="pill spruce"><i class="bi bi-basket"></i> Groceries</span> ';
+      var when = r.isFirst ? "Depart " + RT.fmtClock(M.dep, M.startTz) : r.isLast ? "Arrive " + RT.fmtClock(r.arrive, r.tz) : RT.fmtClock(r.arrive, r.tz) + " – " + RT.fmtClock(r.depart, r.tz);
       var driver = "";
-      if (!isLast) { var who = legNo % 2 === 0 ? R.d1 : R.d2; driver = isFirst ? "Starts driving: " + who : "Switch: " + who + " takes the wheel"; legNo++; }
-      var q = encodeURIComponent(s.name + (/Airbnb/.test(s.name) ? " 52 Matagutsy Court" : " gas station"));
-      rows += '<li><div class="t">' + (isFirst ? "Depart " + fmtClock(dep, startTz) : isLast ? "Arrive " + fmtClock(arrive, s.tz) : fmtClock(arrive, s.tz) + " – " + fmtClock(depart, s.tz).replace(/ (am|pm) .*/, "$&")) + "</div>" +
-        "<h4>" + esc(s.name) + ' <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + q + '"><i class="bi bi-geo-alt"></i> Find stop</a></h4>' +
-        (i > 0 ? '<p class="muted" style="margin-bottom:4px">' + leg + " mi · " + fmtDur(legMin) + " from previous · " + (s.mile ? Math.round(out ? s.mile : T.road.stops[T.road.stops.length - 1].mile - s.mile) : 0) + " mi total</p>" : "") +
-        (badges ? "<div style=\"margin:4px 0\">" + badges + "</div>" : "") +
-        "<p>" + esc(out ? s.note : s.ret) + (!isFirst && !isLast ? " <span class=\"muted\">(~" + dur(s) + " min stop)</span>" : "") + "</p>" +
+      if (r.driver != null) driver = (r.isFirst ? "Starts driving: " : "Switch: ") + (r.driver === 0 ? R.d1 : R.d2) + (r.isFirst ? "" : " takes the wheel");
+      var q = s.nolink ? "" : encodeURIComponent(s.q2 || (s.name + (s.where ? " " + s.where : "")));
+      var long = r.legMin >= 150 ? '<p style="margin:2px 0;color:var(--ember)"><i class="bi bi-exclamation-triangle"></i> Long leg (' + RT.fmtDur(r.legMin) + '). Plan a driver swap at a rest stop around the 2-hour mark.</p>' : "";
+      var letter = s.id ? '<span class="stop-id">' + esc(s.id) + "</span> " : "";
+      return '<li><div class="t">' + when + "</div><h4>" + letter + esc(s.name) + (s.where ? ' <span class="muted" style="font-weight:400">· ' + esc(s.where) + "</span>" : "") +
+        (q ? ' <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + q + '"><i class="bi bi-geo-alt"></i> Find stop</a>' : "") + "</h4>" +
+        (r.legMin ? '<p class="muted" style="margin-bottom:4px">' + RT.fmtDur(r.legMin) + " drive from the previous stop</p>" : "") + long +
+        (badges ? '<div style="margin:4px 0">' + badges + "</div>" : "") +
+        "<p>" + esc(r.note || "") + (r.stay ? ' <span class="muted">(~' + r.stay + " min stop)</span>" : "") + "</p>" +
         (driver ? '<p style="margin-top:4px;color:var(--spruce);font-weight:500"><i class="bi bi-arrow-left-right"></i> ' + esc(driver) + "</p>" : "") + "</li>";
-      last = { arrive: arrive, tz: s.tz };
-    });
-    var legs = stops.length - 1;
-    var tod = ((last.arrive % 1440) + 1440) % 1440, dark = out && (tod >= 16 * 60 + 45 || tod < 7 * 60);
-    el.innerHTML = '<h2>Road Trip</h2><p class="lede">' + esc(out ? T.road.from + " → " + T.road.to : T.road.to + " → " + T.road.from) + ". A driver switch about every 2 hours, with fuel stops marked. Distances and times are estimates, so confirm the route in Maps.</p>" +
+    }).join("");
+    var clerkCard = "";
+    if (M.clerk) {
+      var ok = margin >= 45, tight = margin >= 0 && margin < 45;
+      clerkCard = '<div class="card" style="border-color:' + (ok ? "var(--line)" : "var(--ember)") + '"><div class="muted" style="font-size:.85rem">At the clerk (North Office, closes 1:00 pm MT)</div>' +
+        '<b style="font-family:var(--serif);font-size:1.5rem">' + RT.fmtClock(M.clerk.arrive, "MT").replace(" (+1 day)", "") + "</b>" +
+        '<p style="margin:6px 0 0;color:' + (ok ? "var(--spruce)" : "var(--ember)") + '">' + (margin < 0 ? '<i class="bi bi-x-octagon"></i> You would miss the 1:00 pm close. Leave earlier.' :
+          (ok ? '<i class="bi bi-check-circle"></i> ' : '<i class="bi bi-exclamation-triangle"></i> Tight: ') + RT.fmtDur(margin) + " cushion before closing" + (tight ? ". Consider leaving earlier or using Quick stops." : ".")) + "</p></div>";
+    }
+    var tg = out ? "Arrive at the clerk by (MT)" : "Arrive home by (CT)";
+    el.innerHTML = '<h2>Road Trip</h2><p class="lede">' + esc(out ? T.road.from + " → " + T.road.to : T.road.to + " → " + T.road.from) +
+      ". Your Google Maps stops, with driver swaps and fuel marked. Drive times are Google's; stop lengths are adjustable.</p>" +
       '<div class="filters"><button class="btn sm' + (out ? " on" : "") + '" data-dir="out">Outbound · leave Fri 12/18 night</button><button class="btn sm' + (!out ? " on" : "") + '" data-dir="ret">Return · Wed 12/23</button></div>' +
-      '<div class="filters"><button class="btn sm' + (!quick ? " on" : "") + '" data-mode="relaxed">Relaxed stops</button><button class="btn sm' + (quick ? " on" : "") + '" data-mode="quick">Quick stops (fuel + switch only)</button></div>' +
+      '<div class="filters"><button class="btn sm' + (!M.quick ? " on" : "") + '" data-mode="relaxed">Relaxed stops</button><button class="btn sm' + (M.quick ? " on" : "") + '" data-mode="quick">Quick stops</button></div>' +
       '<div class="card"><div class="grid" style="gap:10px">' +
-        '<label>Depart (' + startTz + ')<input type="time" id="rd-time" value="' + (out ? R.out : R.ret) + '"></label>' +
-        '<label>Avg speed incl. slow spots (mph)<input type="number" id="rd-speed" min="40" max="85" value="' + speed + '"></label>' +
+        '<label>Depart (' + M.startTz + ')<input type="time" id="rd-time" value="' + (out ? R.out : R.ret) + '"></label>' +
+        '<label>Extra time on Google\'s drive times (%)<input type="number" id="rd-slack" min="0" max="40" value="' + (+R.slack) + '"></label>' +
         '<label>First driver<input type="text" id="rd-d1" value="' + esc(R.d1) + '"></label>' +
         '<label>Second driver<input type="text" id="rd-d2" value="' + esc(R.d2) + '"></label></div>' +
-        '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)"><div class="grid" style="gap:10px;align-items:end"><label>Want to arrive in ' + (out ? 'Florissant' : 'Round Rock') + ' by (' + endTz + ')<input type="time" id="rd-target" value="' + esc(R.target || "17:00") + '"></label>' +
-        '<div><b>Depart at ' + fmtClock(reqDep, startTz) + '</b><div class="muted" style="font-size:.85rem">with ' + fmtDur(tot) + " total (driving + stops) at " + speed + ' mph</div></div></div>' +
+        '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)"><div class="grid" style="gap:10px;align-items:end"><label>' + tg + '<input type="time" id="rd-target" value="' + (out ? R.target : R.rtarget) + '"></label>' +
+        '<div><b>Depart at ' + RT.fmtClock(M.reqDep, M.startTz) + '</b><div class="muted" style="font-size:.85rem">to hit that arrival time with the settings above</div></div></div>' +
         '<button class="btn sm" id="rd-use" style="margin-top:10px">Use this departure time</button></div></div>' +
-      '<div class="sum"><div class="card"><b>' + totalMiles + '</b><span>Miles</span></div><div class="card"><b>' + fmtDur(driveMin) + '</b><span>Driving</span></div><div class="card"><b>' + fuel + '</b><span>Fuel stops</span></div></div>' +
-      '<div class="card"><div class="muted" style="font-size:.85rem">Estimated arrival</div><b style="font-family:var(--serif);font-size:1.6rem">' + fmtClock(last.arrive, last.tz) + "</b>" +
-        (dark ? '<p class="muted" style="margin:6px 0 0"><i class="bi bi-moon-stars"></i> That is after dark. The final climb over Ute Pass would be at night, so consider a 4:00 am start or the Plan B overnight in Trinidad.</p>' : "") + "</div>" +
-      '<div class="card"><ul class="timeline' + (out ? "" : "") + '">' + rows + "</ul></div>" +
-      '<div class="card"><h3>Fuel plan</h3><ul style="margin:0;padding-left:18px;color:var(--muted)"><li>Start every day with a full tank.</li><li>Fill up at every ⛽ stop. Never let it drop below ¼ tank between Amarillo and Trinidad (long, sparse stretch).</li><li>Check the Volvo\'s range display, and keep a buffer in winter. Heat and cold both cut range.</li><li>Fill up in Colorado Springs before Ute Pass (outbound) or before leaving the mountains (return).</li></ul></div>' +
-      (out ? '<div class="card"><h3>The plan: night drive</h3><ul style="margin:0;padding-left:18px;color:var(--muted)">' +
-        '<li>Leave about 10:00 pm Central Friday, and use Quick stops so you reach Colorado Springs before the clerk closes (the "Colorado Springs" stop includes about 2 hours for the license, flowers and groceries).</li>' +
-        '<li>The dark hours are flat Texas highway. Raton Pass should be mid-morning in daylight; confirm conditions at the Clayton and Trinidad stops.</li>' +
-        '<li>Both drivers should rest on Friday afternoon. Swap every ~2 hours, and swap sooner if the driver is drowsy. Pull over for a real nap if needed.</li>' +
-        '<li>If you are running late, the 1:00 pm clerk close is the deadline. Stay safe instead of rushing; the fallback is the clerk on Monday 12/21 morning.</li></ul></div>' : '') +
-      '<div class="card"><h3>Plan B: bad weather</h3><p class="muted" style="margin:0">If Raton Pass or I-25 is closed or icy, overnight in Trinidad, CO (or Raton, NM) and finish in the morning. Check cotrip.org and nmroads.com at each fuel stop. The Airbnb allows check-in after 11:00 am, so a late arrival is fine; tell the host.</p></div>';
+      clerkCard +
+      '<div class="sum"><div class="card"><b>' + RT.fmtDur(M.driveMin) + '</b><span>Driving</span></div><div class="card"><b>' + RT.fmtDur(M.stopMin) + '</b><span>Stops</span></div><div class="card"><b>' + M.fuel + '</b><span>Fuel stops</span></div></div>' +
+      '<div class="card"><div class="muted" style="font-size:.85rem">' + (out ? "Estimated arrival at the Airbnb" : "Estimated arrival home") + '</div><b style="font-family:var(--serif);font-size:1.6rem">' + RT.fmtClock(last.arrive, last.tz).replace(" (+1 day)", "") + "</b></div>" +
+      '<div class="card"><ul class="timeline">' + rows + "</ul></div>" +
+      '<div class="card"><h3>Fuel plan</h3><ul style="margin:0;padding-left:18px;color:var(--muted)"><li>Start with a full tank. Fuel is marked at Casey\'s (B), Buc-ee\'s (D) and the Safeway Fuel Station (F).</li><li>Never let it drop below ¼ tank between Amarillo and Trinidad (long, sparse stretch). Top off at E if you are under half.</li><li>Check the Volvo\'s range display, and keep a buffer in winter. Cold cuts range.</li><li>Fill up before Ute Pass if the Safeway in Woodland Park has no fuel.</li></ul></div>' +
+      (out ? '<div class="card"><h3>Night-drive tips</h3><ul style="margin:0;padding-left:18px;color:var(--muted)"><li>Both drivers rest Friday afternoon. Swap every ~2 hours, sooner if drowsy. Pull over for a real nap if needed.</li><li>The dark hours are the flat Texas stretches. Raton Pass should be mid-morning in daylight; check cotrip.org and nmroads.com at stops E and F.</li><li>The clerk closes at 1:00 pm Mountain. If you are running late, stay safe instead of rushing; the fallback is the main office Monday 12/21 morning.</li></ul></div>' : "") +
+      '<div class="card"><h3>If there is no signal</h3><p class="muted" style="margin:0 0 8px">Save these before you leave, while you have data and Wi-Fi:</p><ul style="margin:0;padding-left:18px;color:var(--muted)"><li><b>This site:</b> open it twice with signal, then Add to Home Screen. It then works offline: itinerary, stops, lists and budget.</li><li><b>Offline route card:</b> <a class="maplink" href="./offline.html">open it</a> and save the image/page to your Photos or Files.</li><li><b>Google Maps:</b> profile picture → Offline maps → Select your own map. Download a few regions covering central Texas, the Texas Panhandle, northeast New Mexico, and southern Colorado. Offline maps support turn-by-turn driving.</li><li><b>Apple Maps (iOS 17+):</b> profile → Offline Maps → Download New Map. Pick the same regions.</li></ul></div>' +
+      '<div class="card"><h3>Plan B: bad weather</h3><p class="muted" style="margin:0">If Raton Pass or I-25 is closed or icy, overnight in Trinidad, CO (or Raton, NM) and finish in the morning. If you miss the Saturday clerk window, the main office is open Monday 12/21 from 8:00 am; plan the ceremony for that afternoon. The Airbnb allows check-in after 11:00 am, so a late arrival is fine; tell the host.</p></div>';
     el.querySelectorAll("[data-dir]").forEach(function (b) { b.addEventListener("click", function () { state.road.dir = b.dataset.dir; save(); renderRoad(); }); });
     el.querySelectorAll("[data-mode]").forEach(function (b) { b.addEventListener("click", function () { state.road.mode = b.dataset.mode; save(); renderRoad(); }); });
-    el.querySelector("#rd-target").addEventListener("change", function (e) { if (e.target.value) state.road.target = e.target.value; save(); renderRoad(); });
-    el.querySelector("#rd-use").addEventListener("click", function () { state.road[out ? "out" : "ret"] = reqVal; save(); renderRoad(); });
     el.querySelector("#rd-time").addEventListener("change", function (e) { if (e.target.value) state.road[out ? "out" : "ret"] = e.target.value; save(); renderRoad(); });
-    el.querySelector("#rd-speed").addEventListener("change", function (e) { state.road.speed = Math.max(40, Math.min(85, +e.target.value || 65)); save(); renderRoad(); });
+    el.querySelector("#rd-slack").addEventListener("change", function (e) { state.road.slack = Math.max(0, Math.min(40, +e.target.value || 0)); save(); renderRoad(); });
+    el.querySelector("#rd-target").addEventListener("change", function (e) { if (e.target.value) state.road[out ? "target" : "rtarget"] = e.target.value; save(); renderRoad(); });
+    el.querySelector("#rd-use").addEventListener("click", function () { state.road[out ? "out" : "ret"] = M.reqVal; save(); renderRoad(); });
     el.querySelector("#rd-d1").addEventListener("change", function (e) { state.road.d1 = e.target.value.trim() || "Driver 1"; save(); renderRoad(); });
     el.querySelector("#rd-d2").addEventListener("change", function (e) { state.road.d2 = e.target.value.trim() || "Driver 2"; save(); renderRoad(); });
   }
@@ -595,6 +590,21 @@
   if (window.__snowRefresh) window.__snowRefresh(true);
 
   /* ---------- Init ---------- */
+  var banner = document.createElement("div");
+  banner.className = "offline-banner"; banner.style.display = "none";
+  banner.innerHTML = '<i class="bi bi-wifi-off"></i> You are offline. The itinerary, stops, lists and budget still work, and weather shows the last saved forecast. For navigation, use your downloaded offline map.';
+  content.parentNode.insertBefore(banner, content);
+  function netState() { banner.style.display = navigator.onLine === false ? "block" : "none"; }
+  window.addEventListener("online", netState); window.addEventListener("offline", netState); netState();
+  if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) {
+    navigator.serviceWorker.register("./sw.js").then(function () { return navigator.serviceWorker.ready; }).then(function () {
+      // fetch once more through the service worker so fonts, icons and libraries are saved too
+      (performance.getEntriesByType("resource") || []).forEach(function (r) {
+        if (/^https:/.test(r.name) && !/open-meteo|tile\.openstreetmap/.test(r.name)) fetch(r.name, { mode: "no-cors" }).catch(function () {});
+      });
+      var f = document.getElementById("offline-ready"); if (f) f.textContent = "Saved for offline use on this device.";
+    }).catch(function () {});
+  }
   renderOverview(); renderItinerary(); renderRoad(); renderCozy(); renderShop(); renderPlaces(); renderLooks(); renderBudget();
   show(state.tab || "overview", true);
 })();

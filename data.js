@@ -12,41 +12,45 @@ window.TRIP = {
   home: { lat: 38.9889, lng: -105.283 },
   lodging: { name: "Airbnb", address: "52 Matagutsy Court, Florissant, CO", checkin: "After 11:00 am", from: "Round Rock, TX" },
 
-  // Pit stops. "mile" is approximate distance from Round Rock along the likely route
-  // (I-35 N, US-287 through Amarillo, US-87 to Raton, I-25 N). Verify in Maps and adjust.
+  // Pit stops: the exact stops planned in Google Maps. legMin = Google's drive time from the previous stop (minutes).
+  // min = relaxed stop length, q = quick stop length, rmin = stop length on the return trip.
+  // Add a "where" (town) to each stop once you know it.
+  contacts: { airbnbHost: "", callie: "", clerk: "" },
   road: {
     from: "Round Rock, TX",
     to: "Florissant, CO",
     stops: [
-      { name: "Round Rock, TX", mile: 0, tz: "CT", min: 0, kinds: [], note: "Leave with a full tank, snacks and a cooler.", ret: "Home!" },
-      { name: "Hillsboro, TX (I-35)", mile: 130, tz: "CT", q: 8, min: 15, kinds: [], note: "Quick switch, restroom, coffee. Fuel is optional if you filled up at home.", ret: "Quick switch, restroom, coffee. Arrive at Round Rock from here." },
-      { name: "Wichita Falls, TX (US-287)", mile: 285, tz: "CT", q: 15, min: 25, kinds: ["fuel"], note: "First fuel stop. Top off here.", ret: "Fuel stop. Top off before the final push home." },
-      { name: "Childress, TX (US-287)", mile: 400, tz: "CT", q: 8, min: 15, kinds: [], note: "Quick switch. Towns get small from here, so use the restroom.", ret: "Quick switch and restroom." },
-      { name: "Amarillo, TX", mile: 520, tz: "CT", q: 20, min: 45, kinds: ["fuel", "meal"], note: "Lunch and fill up. Don't skip fuel: stations thin out after here.", ret: "Lunch and fill up. Don't skip fuel." },
-      { name: "Clayton, NM (US-87)", mile: 670, tz: "MT", q: 8, min: 15, kinds: ["fuel?"], note: "Remote stretch. Fuel here if you're below half a tank. Colorado and New Mexico are on Mountain Time (1 hr behind Texas).", ret: "Fuel here if below half a tank. Switching back to Central Time soon." },
-      { name: "Trinidad, CO (I-25)", mile: 780, tz: "MT", q: 15, min: 25, kinds: ["fuel"], note: "Fuel up after Raton Pass. Check I-25 and Raton Pass conditions before continuing. Overnight here is the Plan B in bad weather.", ret: "Fuel up before Raton Pass. Check conditions first." },
-      { name: "Colorado Springs, CO (license + flowers)", mile: 915, tz: "MT", q: 120, min: 120, rmin: 30, kinds: ["fuel", "license", "flowers", "grocery"], note: "Clerk's office for the license (8 am – 1 pm; confirm Saturday hours), Trader Joe's for flowers, fuel, and groceries. Budget about 2 hours. Fill up before Ute Pass.", ret: "Last fuel stop in a big city. Fill up before heading out." },
-      { name: "Florissant, CO (Airbnb)", mile: 955, tz: "MT", min: 0, kinds: [], note: "Ute Pass on US-24 for the last stretch. Take it slowly if it's dark or icy.", ret: "Check-out, then start the drive." }
+      { id: "", name: "Round Rock, TX (home)", legMin: 0, tz: "CT", min: 0, kinds: [], nolink: true, note: "Leave with a full tank, cooler and snacks.", ret: "Home!" },
+      { id: "A", name: "Buc-ee's", where: "", legMin: 111, tz: "CT", min: 15, q: 12, kinds: [], note: "Restroom, snacks and a quick driver switch.", ret: "Restroom, snacks, quick switch. Almost home." },
+      { id: "B", name: "Casey's", where: "", legMin: 189, tz: "CT", min: 20, q: 15, kinds: ["fuel"], note: "First fuel stop: fill up. This is a long leg (over 3 hours), so swap drivers at a rest stop partway if you can.", ret: "Fuel stop. Fill up for the last long leg home." },
+      { id: "C", name: "Pak-A-Sak", where: "", legMin: 56, tz: "CT", min: 15, q: 10, kinds: [], note: "Quick switch and restroom.", ret: "Quick switch and restroom." },
+      { id: "D", name: "Buc-ee's", where: "", legMin: 103, tz: "CT", min: 35, q: 20, kinds: ["fuel", "meal"], note: "Meal and fill-up. Don't skip fuel: stations thin out after here.", ret: "Meal and fill-up." },
+      { id: "E", name: "Toot'n Totum", where: "", legMin: 131, tz: "MT", min: 15, q: 10, kinds: ["fuel?"], note: "Fuel if you're below half a tank. Colorado and New Mexico are on Mountain Time (1 hr behind Texas).", ret: "Fuel if below half a tank. Back to Central Time soon." },
+      { id: "F", name: "Safeway Fuel Station", where: "", legMin: 99, tz: "MT", min: 20, q: 15, kinds: ["fuel"], note: "Fuel up before the final stretch. Check I-25 conditions before continuing.", ret: "Fuel up before the long run through New Mexico and Texas." },
+      { id: "G", name: "Union Town Center: marriage license", where: "Colorado Springs, CO", q2: "El Paso County Clerk and Recorder Union Town Center Colorado Springs", legMin: 130, tz: "MT", min: 60, q: 60, kinds: ["license"], skipRet: true, note: "North Office, Saturdays 8 am – 1 pm. Bring both IDs, $30 (cash or card), and your online application confirmation.", ret: "" },
+      { id: "H", name: "Trader Joe's", where: "Colorado Springs, CO", q2: "Trader Joe's Colorado Springs CO", legMin: 12, tz: "MT", min: 25, q: 25, kinds: ["flowers"], skipRet: true, note: "Flowers and champagne.", ret: "" },
+      { id: "I", name: "Safeway", where: "", legMin: 31, tz: "MT", min: 40, q: 35, rmin: 15, kinds: ["grocery", "fuel?"], note: "Groceries for the week (see the Shopping tab). Check if this Safeway has fuel; otherwise fill up before Ute Pass.", ret: "Quick stop. Fuel if below half a tank." },
+      { id: "J", name: "Airbnb: 52 Matagutsy Ct", where: "Florissant, CO", q2: "52 Matagutsy Court, Florissant, CO", legMin: 20, tz: "MT", min: 0, kinds: [], note: "Check in after 11 am. Unpack, rest, hot tub.", ret: "Check out, then start the drive." }
     ]
   },
 
   days: [
     {
       id: "d18", short: "Fri 12/18", name: "Night Drive", date: "2026-12-18", icon: "bi-moon-stars",
-      blurb: "Rest up, pack, and leave around 10 pm Central for the overnight drive to Colorado Springs.",
+      blurb: "Rest up, pack, and leave around 9 pm Central for the overnight drive to Colorado Springs.",
       items: [
         { time: "Afternoon", title: "Nap or rest", note: "You'll be up all night, so both drivers should sleep or lie down in the afternoon." },
         { time: "Before you leave (required)", title: "Complete the online marriage application", note: "El Paso County requires ALL couples to finish the online marriage application before coming in for the license. Do it before the trip, and screenshot or print the confirmation. Also print and fill out the Affidavit Concerning Social Security Number (and the Absentee Affidavit if it applies) from the clerk's Forms Library to save time at the counter. Bring both photo IDs and $30 (cash or card).", link: "https://clerk.elpasoco.com/marriage-licenses/", linkLabel: "Clerk's marriage page" },
         { time: "Evening", title: "Final pack + car check", note: "Full tank, tire pressure, cold-rated washer fluid, ice scraper, traction mats, cooler, snacks, phone chargers. Pack IDs, rings, outfits, and downloaded maps and movies." },
-        { time: "~10:00 pm CT", title: "Leave Round Rock", note: "Switch drivers about every 2 hours. The Road Trip tab has every stop, fuel stop and estimated time. The overnight miles are flat Texas highway (I-35, US-287); you reach Raton Pass around mid-morning, in daylight.", link: "https://www.cotrip.org" }
+        { time: "~9:00 pm CT", title: "Leave Round Rock", note: "Your Google Maps stops (A to J) are on the Road Trip tab, with swap points, fuel stops and times. Leaving at 9 pm gets you to the clerk around 11:45 am Mountain; leaving at 10 pm cuts the cushion before the 1 pm close to about 15 minutes, so aim for 9 or earlier. The overnight miles are flat Texas highway; you reach Raton Pass mid-morning, in daylight.", link: "https://www.cotrip.org" }
       ]
     },
     {
       id: "d19", short: "Sat 12/19", name: "License + Arrival", date: "2026-12-19", icon: "bi-file-earmark-heart",
       blurb: "Arrive in Colorado Springs, pick up the license, grab flowers and groceries, then check in and rest.",
       items: [
-        { time: "Overnight to morning", title: "Driving + driver switches", note: "Check cotrip.org and nmroads.com at the Clayton and Trinidad stops before Raton Pass and the I-25 stretch. Keep fuel above a quarter tank and eat at the Amarillo stop.", link: "https://www.cotrip.org" },
-        { time: "Est. ~11:30 am – 12:30 pm MT", title: "Arrive in Colorado Springs", note: "An estimate; the Road Trip tab recalculates if you change the start time or speed. Plan to reach the clerk by noon at the latest." },
+        { time: "Overnight to morning", title: "Driving + driver switches", note: "Check cotrip.org and nmroads.com at stops E and F before Raton Pass and the I-25 stretch. Keep fuel above a quarter tank and eat at the Amarillo stop.", link: "https://www.cotrip.org" },
+        { time: "Est. ~11:45 am MT", title: "Arrive at the clerk (stop G)", note: "An estimate from Google's drive times for a 9 pm start; the Road Trip tab recalculates if you change the departure time. Plan to be at the clerk by noon at the latest." },
         { time: "8:00 am – 1:00 pm (Saturdays)", title: "Pick up the marriage license: El Paso County Clerk & Recorder, North Office (Union Town Center)", note: "Confirmed on the clerk's website: the North Office issues licenses on Saturdays 8:00 am – 1:00 pm. No appointment needed, but you must have completed the online marriage application beforehand (see Fri 12/18). Fee is $30, cash or debit/credit card only. Limit your party to four. The license is valid on issue and must be used in Colorado within 35 days. Keep it safe and bring it on 12/21. Fallback: the main office is open Mon–Fri 8:00 am – 4:30 pm (until 4:00 pm Fridays), so Mon 12/21 morning works too.", place: "clerk", link: "https://clerk.elpasoco.com/marriage-licenses/", linkLabel: "Clerk's marriage page" },
         { time: "After the clerk", title: "Trader Joe's for flowers (and snacks)", note: "Pick up the bouquet and any extra flowers for the ceremony; choose the Trader Joe's closest to the clerk's office (confirm the address and hours). Selection varies and they don't do custom orders, so have a backup (a grocery-store floral counter or a local florist). Keep stems in water and out of the cold trunk, and trim and rest them in fresh water at the Airbnb.", place: "tj" },
         { time: "Midday", title: "Fuel + groceries", note: "Fill up before Ute Pass. Shop in Colorado Springs (Whole Foods, Safeway, Costco) or in Woodland Park (Safeway, Walmart), which is closest to Florissant (~20 min). Confirm hours. Use the Shopping tab for the list.", place: "grocery" },

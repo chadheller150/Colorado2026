@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colorado 2026 · Offline route card</title>
+<style>
+  :root { --ink:#1f2c25; --muted:#5f6b62; --line:#cfd6cb; --bg:#fbf9f3; --green:#2d5a43; --gold:#a97f2f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 40px; }
+  h1 { font: 700 1.5rem Georgia, serif; margin: 0; }
+  h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .1em; color: var(--green); margin: 22px 0 8px; }
+  .sub { color: var(--muted); margin: 2px 0 14px; font-size: .9rem; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .box b { display: block; }
+  .kv { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; font-size: .95rem; }
+  .kv div:nth-child(odd) { color: var(--muted); }
+  .strip { position: relative; margin: 6px 0 0 14px; padding-left: 28px; border-left: 4px solid var(--green); }
+  .stop { position: relative; padding: 0 0 18px; }
+  .stop .dot { position: absolute; left: -45px; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 .85rem/28px system-ui; text-align: center; border: 3px solid var(--bg); }
+  .stop.fuel .dot { background: var(--gold); }
+  .stop.key .dot { background: var(--green); }
+  .stop .time { font-weight: 700; font-size: .95rem; }
+  .stop .name { font-weight: 600; }
+  .stop .meta { color: var(--muted); font-size: .88rem; }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 1px 8px; margin-right: 4px; background: #efe6cf; color: #7a5a14; }
+  .tag.g { background: #dfeadf; color: #24493a; }
+  .leg { color: var(--muted); font-size: .82rem; margin: -6px 0 10px; padding-left: 0; }
+  ul { margin: 4px 0 0; padding-left: 20px; }
+  .print { margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
+  @media print { .noprint { display: none; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Colorado 2026 · Route card</h1>
+  <p class="sub" id="sub">Works offline. Save a screenshot of this page to your Photos as a backup.</p>
+
+  <h2>Key details</h2>
+  <div class="box"><div class="kv">
+    <div>Airbnb</div><div><b>52 Matagutsy Court, Florissant, CO</b>Check-in after 11:00 am</div>
+    <div>Marriage license</div><div><b>El Paso County Clerk, North Office (Union Town Center)</b>Sat 12/19, 8:00 am – 1:00 pm · $30 (cash or card) · both IDs · online application completed first</div>
+    <div>After the ceremony</div><div>Mail the signed license within 63 days to: El Paso County Recording Department, P.O. Box 2007, Colorado Springs, CO 80901-2007</div>
+    <div>Ceremony</div><div>Mon 12/21, 2:45 pm at or near the Airbnb · Callie (photographer) arrives 1:30 pm · Sunset 4:42 pm</div>
+    <div>Contacts</div><div id="contacts">Add phone numbers in data.js (contacts).</div>
+  </div></div>
+
+  <h2>Drive: <span id="dirname">outbound</span></h2>
+  <div class="box" id="summary"></div>
+  <div class="strip" id="strip"></div>
+
+  <h2>If you have no signal</h2>
+  <div class="box"><ul>
+    <li>Use your downloaded offline map (Google Maps or Apple Maps) for turn-by-turn.</li>
+    <li>Every stop above is a gas station or store you can find by name on the map.</li>
+    <li>Raton Pass / I-25: if it looks bad, stop in Trinidad, CO and wait. The clerk's main office is open Mon–Fri 8:00 am – 4:30 pm as a fallback.</li>
+    <li>Colorado and New Mexico are on Mountain Time (1 hour behind Texas).</li>
+  </ul></div>
+  <p class="print noprint"><a href="./index.html">Back to the site</a></p>
+</div>
+<script src="./data.js"></script>
+<script src="./road.js"></script>
+<script>
+(function () {
+  var T = window.TRIP, RT = window.RoadTrip, saved = {};
+  try { saved = (JSON.parse(localStorage.getItem("colorado2026:v1")) || {}).road || {}; } catch (e) {}
+  var q = new URLSearchParams(location.search);
+  var R = Object.assign({ dir: "out", out: "21:00", ret: "05:00", slack: 5, mode: "quick", target: "11:30", rtarget: "21:00", d1: "Driver 1", d2: "Driver 2" }, saved);
+  if (q.get("dir")) R.dir = q.get("dir");
+  var out = R.dir !== "ret";
+  var M = RT.compute(T, { dir: R.dir, out: R.out, ret: R.ret, slack: R.slack, mode: R.mode, target: R.target });
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  document.getElementById("dirname").textContent = out ? "Round Rock → Florissant (Fri 12/18 night)" : "Florissant → Round Rock (Wed 12/23)";
+  var C = T.contacts || {}, cs = [];
+  if (C.airbnbHost) cs.push("Airbnb host: " + C.airbnbHost);
+  if (C.callie) cs.push("Callie: " + C.callie);
+  if (C.clerk) cs.push("Clerk: " + C.clerk);
+  if (cs.length) document.getElementById("contacts").textContent = cs.join(" · ");
+
+  document.getElementById("summary").innerHTML =
+    "<b>Depart " + RT.fmtClock(M.dep, M.startTz) + "</b>" +
+    RT.fmtDur(M.driveMin) + " driving · " + RT.fmtDur(M.stopMin) + " stops · " + M.fuel + " fuel stops · " + (R.mode === "quick" ? "quick" : "relaxed") + " stops, +" + R.slack + "% on Google's times<br>" +
+    "<b>Arrive " + RT.fmtClock(M.last.arrive, M.last.tz).replace(" (+1 day)", "") + "</b>" +
+    (M.clerk ? "At the clerk: " + RT.fmtClock(M.clerk.arrive, "MT").replace(" (+1 day)", "") + " (closes 1:00 pm MT)" : "") +
+    "<div class='meta' style='color:#5f6b62;font-size:.82rem;margin-top:6px'>Drivers: " + esc(R.d1) + " and " + esc(R.d2) + " alternate at each stop. Times are estimates.</div>";
+
+  document.getElementById("strip").innerHTML = M.rows.map(function (r, i) {
+    var s = r.stop, tags = "";
+    if (s.kinds.indexOf("fuel") > -1) tags += '<span class="tag">Fuel</span>';
+    if (s.kinds.indexOf("fuel?") > -1) tags += '<span class="tag">Fuel if &lt; ½ tank</span>';
+    if (s.kinds.indexOf("meal") > -1) tags += '<span class="tag g">Meal</span>';
+    if (out && s.kinds.indexOf("license") > -1) tags += '<span class="tag g">License</span>';
+    if (out && s.kinds.indexOf("flowers") > -1) tags += '<span class="tag g">Flowers</span>';
+    if (s.kinds.indexOf("grocery") > -1) tags += '<span class="tag g">Groceries</span>';
+    var cls = "stop" + (s.kinds.some(function (k) { return k.indexOf("fuel") === 0 && k === "fuel"; }) ? " fuel" : "") + (s.kinds.indexOf("license") > -1 || r.isLast ? " key" : "");
+    var when = r.isFirst ? "Depart " + RT.fmtClock(M.dep, M.startTz) : r.isLast ? "Arrive " + RT.fmtClock(r.arrive, r.tz) : RT.fmtClock(r.arrive, r.tz) + " – " + RT.fmtClock(r.depart, r.tz);
+    var who = r.driver != null ? (r.isFirst ? "Starts: " : "Swap: ") + esc(r.driver === 0 ? R.d1 : R.d2) : "";
+    return (r.legMin ? '<div class="leg">↓ ' + RT.fmtDur(r.legMin) + " drive</div>" : "") +
+      '<div class="' + cls + '"><div class="dot">' + esc(s.id || (r.isFirst ? "⌂" : "")) + '</div><div class="time">' + when.replace(" (+1 day)", "") + '</div>' +
+      '<div class="name">' + esc(s.name) + (s.where ? " · " + esc(s.where) : "") + '</div><div class="meta">' + esc(r.note || "") + (r.stay ? " (~" + r.stay + " min)" : "") + '</div>' +
+      (tags ? "<div>" + tags + "</div>" : "") + (who ? '<div class="meta"><b>' + who + "</b></div>" : "") + "</div>";
+  }).join("");
+})();
+</script>
+</body>
+</html>
